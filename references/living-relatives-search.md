@@ -1,85 +1,85 @@
-# Поиск живых родственников в соцсетях и открытом вебе
+# Finding living relatives on social networks and the open web
 
-Читайте этот файл в шаге 6c. Цель — найти людей, которые продолжают исследованные линии семьи. У таких родственников бывают документы, фотографии, письма и семейные рассказы, которых нет в архивах.
+Read this file in step 6c. The goal is to find people who continue the researched family lines. Such relatives may hold documents, photographs, letters and family stories that archives do not have.
 
-## 1. Когда искать
+## 1. When to search
 
-- В основном проходе, без отдельного вопроса пользователю, как только найдена линия, у которой могут быть живые потомки: дети, внуки и правнуки предков, потомки братьев и сестёр, ветви, уехавшие при миграции, эвакуации или депортации. Не ждать окончания исторической части; новые линии добавлять по мере находок.
-- По прямой просьбе пользователя: найти потомков конкретного предка или родственника, с которым потеряна связь.
-- Начинать с живых линий, которые назвал пользователь, и с присланных им ссылок на профили и каналы.
-- Пропускать, только если пользователь отключил шаг (`scope.modern_relatives_search: false` или отказом в чате). При точечном вопросе, например о чтении одной записи, начинать после ответа на него.
-- Продолжать, пока пользователь не остановит исследование или не наступит другое условие из SKILL.md, «Автономное исследование», п. 6: каждый найденный родственник и каждая новая ветвь дают новые запросы.
+- During the main pass, without a separate question to the user, as soon as a line that may have living descendants is found: children, grandchildren and great-grandchildren of ancestors, descendants of their siblings, and branches that left through migration, evacuation or deportation. Do not wait for the historical part to finish; add new lines as they are found.
+- At the user's direct request: find the descendants of a particular ancestor or a relative with whom contact was lost.
+- Start with living lines the user named and with profile and channel links the user sent.
+- Skip only if the user turned the step off (`scope.modern_relatives_search: false` or a refusal in chat). After a focused question, such as reading one record, start once it is answered.
+- Continue until the user stops the research or another condition from SKILL.md, Autonomous research, point 6 applies: each relative found and each new branch yields new queries.
 
-## 2. Данные для запросов
+## 2. Query data
 
-Брать из реестров дела:
+Take from the case registers:
 
-- фамилии линии, в том числе девичьи и все брачные фамилии женщин; по редкой фамилии меньше однофамильцев;
-- ФИО предков: потомки публикуют их в постах к 9 Мая, на страницах «Бессмертного полка» и в семейных альбомах;
-- родное село, район и места переселения, эвакуации или ссылки;
-- имена известных родственников и примерные годы рождения следующих поколений.
+- the line's surnames, including women's maiden names and all married surnames; a rare surname gives fewer namesakes;
+- ancestors' full names: descendants publish them in 9 May posts, on Immortal Regiment pages and in family albums;
+- the home village, district and places of resettlement, evacuation or exile;
+- names of known relatives and approximate birth years of later generations.
 
-## 3. Вход в соцсети
+## 3. Signing in to social networks
 
-Если поиск людей или профиль открываются только после входа, открыть страницу входа площадки во внутреннем браузере и один раз попросить пользователя войти (`browser-and-captcha.md`, раздел 5a); до входа отметить маршрут как `blocked`. После входа искать в этой сессии. Пароли не вводить, аккаунты не создавать, cookies и токены для работы вне браузера не извлекать. Пока пользователь не вошёл, продолжать веб-поиск по сайтам и проверку страниц потомков.
+If people search or a profile opens only after sign-in, open the platform's sign-in page in the in-app browser and ask the user once to sign in (`browser-and-captcha.md` §5a); until then mark the route `blocked`. After sign-in, search in that session. Never enter passwords, create accounts or extract cookies and tokens for use outside the browser. Until the user signs in, continue web searches across sites and checks of descendants' pages.
 
-## 4. Маршруты
+## 4. Routes
 
-Начинать с источников, где связь с предком уже видна, и переходить к поиску по имени:
+Start with sources where the link to the ancestor is already visible, then move on to name searches:
 
-1. **Страницы предков, которые ведут потомки.** «Бессмертный полк» (раздел «Семья солдата» и автор страницы), «Дорога памяти», «Бессмертный барак», деревья Geni, MyHeritage и FamilySearch (автор дерева или управляющий профилем), темы ВГД с объявлениями о поиске родственников, некрологи в местной прессе. Если автор страницы назвал свою связь с предком, проверять его первым.
-2. **Веб-поиск по сайтам соцсетей.** Для VK и OK пробовать Яндекс, для Facebook и Instagram — Google и Bing. По сообщениям прессы, летом 2026 года ВКонтакте завершила переезд на домен `vk.ru`; ссылки `vk.com` остаются в поисковых индексах, поэтому указывать оба. Операторы `site:` и OR записывать в синтаксисе конкретного поисковика. Примеры даны для Google; в Яндексе «или» обозначается `|`.
-   - `site:vk.ru OR site:vk.com "<Фамилия Имя Отчество предка>"`
-   - `site:ok.ru "<Фамилия>" "<село или район>"`
-   - `site:facebook.com "<Фамилия>" "<девичья фамилия>"`
-   - `"<ФИО предка>" прадед OR дедушка OR "бессмертный полк"`
-3. **Поиск внутри соцсетей** в сессии пользователя: люди во ВКонтакте (`https://vk.ru/search/people?q=<Фамилия Имя>`), в Одноклассниках (`https://ok.ru/search?st.query=<Фамилия Имя>`), в Facebook (`https://www.facebook.com/search/people/?q=<Фамилия Имя>`). Форматы ссылок не проверялись. Фильтры поиска, если они есть (город, возраст и т. п.), использовать для сужения выдачи. По сообщению прессы, сервис VK «Найди меня» ищет сразу во ВКонтакте и Одноклассниках по имени, фамилии и примерному возрасту; доступ к нему не проверялся.
-4. **Сообщества мест.** Открытые группы сёл, районов, школ и предприятий, группы земляков и выпускников, региональные генеалогические группы. В постах к памятным датам и в комментариях потомки и старожилы публикуют фотографии предков, списки и воспоминания.
-5. **Эмиграция.** Для ветвей, уехавших в Израиль, Германию, США, страны Балтии и другие страны, — Facebook, Instagram и сайты общин; имена и фамилии писать так, как их пишут в стране проживания (`ex-ussr-locale-guide.md`).
-6. **Telegram.** Публичный канал читается без входа по адресу `https://t.me/s/<канал>`, поиск внутри канала — `https://t.me/s/<канал>?q=<запрос>`. Одна сессия по каналу — одна строка журнала со всеми ключевыми словами в `query`.
-7. **Реестры компаний.** Уставы и выписки (например, Pappers и INPI во Франции) иногда называют девичью фамилию или полное имя родственника. Брать из них только связующие факты: имя и фамилию, год рождения. Компанию упоминать, только если она сама доказывает родство (семейная фирма), без должностей живых людей.
+1. **Ancestors' pages kept by descendants.** Immortal Regiment («Бессмертный полк»: the "Soldier's family" section and the page author), «Дорога памяти», «Бессмертный барак», Geni, MyHeritage and FamilySearch trees (the tree author or profile manager), VGD forum threads with relative-search notices, and obituaries in the local press. If a page author states their relationship to the ancestor, check that author first.
+2. **Web search restricted to social-network sites.** For VK and OK try Yandex; for Facebook and Instagram, Google and Bing. According to press reports, VKontakte completed its move to the `vk.ru` domain in summer 2026; `vk.com` links remain in search indexes, so query both. Write `site:` and OR operators in the syntax of the specific search engine. The examples are for Google; Yandex uses `|` for "or".
+   - `site:vk.ru OR site:vk.com "<ancestor's surname, given name and patronymic>"`
+   - `site:ok.ru "<surname>" "<village or district>"`
+   - `site:facebook.com "<surname>" "<maiden name>"`
+   - `"<ancestor's full name>" прадед OR дедушка OR "бессмертный полк"`
+3. **Search inside social networks** in the user's session: people on VKontakte (`https://vk.ru/search/people?q=<Surname Given-name>`), on Odnoklassniki (`https://ok.ru/search?st.query=<Surname Given-name>`), on Facebook (`https://www.facebook.com/search/people/?q=<Surname Given-name>`). These link formats were not verified. Use search filters where available (city, age and so on) to narrow results. According to a press report, VK's «Найди меня» ("Find me") service searches VKontakte and Odnoklassniki at once by given name, surname and approximate age; access to it was not verified.
+4. **Place communities.** Open groups of villages, districts, schools and enterprises, groups of people from the same area and of former classmates, and regional genealogy groups. In posts for memorial dates and in comments, descendants and old residents publish photos of ancestors, lists and recollections.
+5. **Emigration.** For branches that left for Israel, Germany, the USA, the Baltic states and other countries, use Facebook, Instagram and community sites; write given names and surnames as they are written in the country of residence (`ex-ussr-locale-guide.md`).
+6. **Telegram.** A public channel can be read without sign-in at `https://t.me/s/<channel>`, and searched at `https://t.me/s/<channel>?q=<query>`. One session in a channel makes one log row with all keywords in `query`.
+7. **Company registers.** Articles of association and register extracts (for example Pappers and INPI in France) sometimes give a relative's maiden name or full name. Take only linking facts from them: given name, surname and birth year. Mention a company only if it proves the relationship itself (a family firm), without living people's positions.
 
-## 5. Границы
+## 5. Boundaries
 
-- Искать по линиям и признакам дела. Не просматривать подряд всех однофамильцев и не запускать ботов и парсеры: площадка может заблокировать за это аккаунт пользователя.
-- Закрытый профиль не обходить: не использовать сторонние «просмотрщики», архивы закрытых страниц и фальшивые аккаунты. Заявка в друзья и подписка — уже контакт (раздел 7).
-- Не использовать «пробив», утечки и агрегаторы персональных данных (`privacy-and-safety.md`, раздел 7).
-- Не вносить в реестры, заметки и отчёт телефоны, адреса, личную почту, место работы, маршруты, распорядок и финансовые сведения. Полную дату рождения живого человека записывать, только если она нужна для поиска записи о рождении (например, отца пользователя); в версию для обмена она не попадает. Город из профиля записывать, если он помогает различить кандидатов.
-- Выгрузку из «пробива», утечки или агрегатора, которую принёс сам пользователь, не сохранять и не регистрировать как источник; один раз объяснить почему. Факт, который пользователь знает сам, записывается как его свидетельство.
-- Посторонним людям из комментариев и списков друзей `person_id` не заводить, пока они не стали кандидатами по разделу 6.
-- Не искать несовершеннолетних. Профиль, похожий на детский или школьный, пропустить и не записывать.
-- Не применять распознавание лиц и обратный поиск по снимкам живых людей. Обратный поиск по старому снимку умершего предка отправляет семейное фото в сторонний сервис, поэтому нужно явное разрешение пользователя (`privacy-and-safety.md`, раздел 4).
+- Search by the case's lines and details. Do not browse every namesake in turn or run bots and scrapers: the platform may block the user's account for it.
+- Do not get around a private profile: no third-party "viewers", archives of private pages or fake accounts. A friend request or a follow is already contact (§7).
+- Never use «пробив» (personal-data lookup) services, data leaks or personal-data aggregators (`privacy-and-safety.md` §7).
+- Keep phones, addresses, personal email, workplaces, movements, daily routines and financial information out of registers, notes and reports. Record a living person's full birth date only if it is needed to find a birth record (for example, of the user's father); it stays out of the sharing copy. Record a city from a profile if it helps tell candidates apart.
+- Do not save or register as a source an export from a lookup service, a leak or an aggregator that the user brought; explain why once. A fact the user knows personally is recorded as their testimony.
+- Do not create a `person_id` for strangers from comments and friend lists until they become candidates under §6.
+- Never search for minors. Skip a profile that looks like a child's or a school pupil's and do not record it.
+- Never use facial recognition or reverse image search on photos of living people. A reverse search on an old photo of a deceased ancestor sends a family photo to a third-party service, so it needs the user's explicit permission (`privacy-and-safety.md` §4).
 
-## 6. Кандидат и доказательства
+## 6. Candidate and evidence
 
-Профиль и пост регистрировать как артефакты и оценивать по `evidence-protocol.md`:
+Register profiles and posts as artifacts and assess them under `evidence-protocol.md`:
 
-- профиль: `source_type=social-profile`, `originality=derivative`, `directness=lead-only`;
-- пост о предке: рассказ — семейное свидетельство, информант — автор поста; скан документа в посте — `image-of-original` с происхождением «семейный архив, опубликовано в <соцсеть>». Репосты, копии поста и страница того же автора в «Бессмертном полку» получают общий `independence_group`.
+- profile: `source_type=social-profile`, `originality=derivative`, `directness=lead-only`;
+- post about an ancestor: the story is family testimony with the post author as informant; a document scan in the post is `image-of-original` with provenance "family archive, published on <network>". Reposts, copies of the post and the same author's Immortal Regiment page share one `independence_group`.
 
-Вносить человека в `person-register.csv`, если кроме фамилии совпадает хотя бы один признак, связанный с делом:
+Add a person to `person-register.csv` if at least one case-related detail matches besides the surname:
 
-- он публикует ФИО, фото или историю предка из дела;
-- в профиле или постах названы известные родственники;
-- девичья фамилия в профиле совпадает с линией;
-- родное место или место переселения совпадает с делом.
+- they publish the full name, photo or story of an ancestor from the case;
+- the profile or posts name known relatives;
+- the maiden name in the profile matches the line;
+- the home place or place of resettlement matches the case.
 
-Возраст, подходящий поколению, и текущий город учитывать только вместе с одним из этих признаков. Пост к юбилею или дню рождения даёт дату события как косвенное утверждение со ссылкой на пост; публикация могла выйти на день раньше или позже, и это указывается в утверждении. Для живого человека полную дату записывать только по условию раздела 5 и не включать в версию для обмена.
+Count an age that fits the generation and the current city only together with one of these details. A post for an anniversary or birthday gives the event date as an indirect claim citing the post; the post may have appeared a day earlier or later, and the claim says so. For a living person record the full date only under the condition in §5 and keep it out of the sharing copy.
 
-Если признаков мало, показать пользователю профиль или фото кандидата на опознание и записать ответ как его свидетельство (`source_type=user-statement`) с тем же `independence_group`, что и другие его сообщения.
+If there are few details, show the user the candidate's profile or photo for identification and record the answer as their testimony (`source_type=user-statement`) with the same `independence_group` as their other messages.
 
-Профили, где кроме фамилии совпали только возраст или город, отмечать в `search-log.csv` числом, без имён и ссылок.
+Record profiles where only age or city matched besides the surname in `search-log.csv` as a count, without names or links.
 
-Для кандидата записать имя как в профиле, ссылки на профиль и посты с совпадениями, дату обращения, совпавшие признаки, предполагаемое место в дереве и `living_status=probably-living`. Связь вносить в `relationship-register.csv` одной гипотезой `relative-of` с ближайшим человеком, чья связь с семьёй подтверждена; предполагаемое место в дереве описывать в `rationale`. Статус повышать по шагам 7–9 SKILL.md: профиль остаётся наводкой, рассказ родственника — семейным свидетельством, документы из его архива оцениваются как документы. Сохранять пост о предке или строку профиля с совпадением; снимок всей страницы, ленты или списка друзей не нужен.
+For a candidate record the name as in the profile, links to the profile and to posts with matches, the access date, the matching details, the presumed place in the tree and `living_status=probably-living`. Enter the link in `relationship-register.csv` as one `relative-of` hypothesis with the nearest person whose family link is confirmed; describe the presumed place in the tree in `rationale`. Raise the status under SKILL.md steps 7–9: the profile stays a lead, a relative's story stays family testimony, and documents from their archive are assessed as documents. Save the post about the ancestor or the matching profile line; a snapshot of the whole page, feed or friend list is not needed.
 
-## 7. Контакт
+## 7. Contact
 
-- Без прямого поручения пользователя не писать кандидатам, не отправлять заявки в друзья, не комментировать и не публиковать объявления (`privacy-and-safety.md`, раздел 9). Показать пользователю кандидатов с признаками совпадения и подготовить черновик первого сообщения.
-- В черновике: кто пишет, какой предок и почему предполагается связь, о чём просят (рассказ, фото, документы) и что адресат вправе не отвечать. Предполагаемое родство не подавать как факт. Репрессии, усыновление, возможное несоответствие отцовства и судимости упоминать только по решению пользователя. Не прикладывать документы пользователя и данные других родственников.
-- Если связь держится на ДНК, усыновлении или возможном несоответствии отцовства, контакт не предлагать автоматически (`privacy-and-safety.md`, раздел 5): показать пользователю кандидатов и риски; черновик готовить, если пользователь решит связаться.
-- Не передавать сообщения через посредников (редакции, работодателей, организации), пока кандидат не прошёл порог раздела 6 и пользователь не поручил именно такой контакт.
-- По поручению отправлять каждому адресату одно сообщение; при молчании не повторять без нового решения пользователя. Ответ регистрировать как артефакт, присланные материалы разбирать по шагу 3.
+- Without the user's direct instruction, do not message candidates, send friend requests, comment or post announcements (`privacy-and-safety.md` §9). Show the user the candidates with their matching details and prepare a draft first message.
+- In the draft: who is writing, which ancestor and why a link is presumed, what is asked for (a story, photos, documents), and that the recipient is free not to reply. Do not present the presumed relationship as fact. Mention repression, adoption, a possible paternity discrepancy or criminal convictions only on the user's decision. Do not attach the user's documents or other relatives' data.
+- If the link rests on DNA, adoption or a possible paternity discrepancy, do not propose contact automatically (`privacy-and-safety.md` §5): show the user the candidates and the risks, and prepare a draft if the user decides to make contact.
+- Do not pass messages through intermediaries (newsrooms, employers, organizations) until the candidate meets the §6 threshold and the user has instructed that specific contact.
+- When instructed, send each recipient one message; if there is no reply, do not repeat it without a new decision by the user. Register a reply as an artifact and analyze materials received under step 3.
 
-## 8. Отчёт
+## 8. Report
 
-Кандидатов показывать в разделе 12 `final-report.template.md`. В версии для обмена заменять их на `P-....` или инициалы и убирать ссылки на профили (`privacy-and-safety.md`, раздел 8). В покрытии перечислять проверенные площадки и запросы. «Не найдено» значит только, что профиль не нашёлся в проверенных источниках: его могли закрыть, удалить или скрыть от поиска.
+Show candidates in section 12 of `final-report.template.md`. In the sharing copy replace them with `P-....` or initials and remove profile links (`privacy-and-safety.md` §8). In the coverage list the platforms and queries checked. "Not found" means only that the profile did not turn up in the sources checked: it may have been made private, deleted or hidden from search.
