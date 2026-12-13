@@ -38,7 +38,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Белару
 Node.js-ის დაყენების შემდეგ სურვილისამებრ შეგიძლიათ გამოიყენოთ [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI საშუალებას გაძლევთ აირჩიოთ აგენტი და ნაგულისხმევად მიმდინარე პროექტში აყენებს უნარს; ყველა პროექტში პირადი გამოყენებისთვის დაამატეთ `-g`. Node.js-ის მიმდინარე მოთხოვნები იხილეთ მის დოკუმენტაციაში.
@@ -47,10 +47,10 @@ CLI საშუალებას გაძლევთ აირჩიოთ �
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (პირადი უნარები)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 ერთი პროექტისთვის საქაღალდე მოათავსეთ საცავის შიგნით `.claude/skills/`-ში. სკრიპტებს მხოლოდ Python 3 და სტანდარტული ბიბლიოთეკა სჭირდება; `build_pdf.py`-ს ასევე სჭირდება Chromium-ზე დაფუძნებული ბრაუზერი.

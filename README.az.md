@@ -38,7 +38,7 @@ Buraxılış tarixçəsi: [dəyişikliklər jurnalı](references/changelog.md).
 Node.js quraşdırılıbsa, əlavə seçim kimi [Skills CLI](https://github.com/vercel-labs/skills) istifadə edə bilərsiniz:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI agenti seçməyə imkan verir və standart olaraq cari layihəyə quraşdırır; layihələrarası şəxsi quraşdırma üçün `-g` əlavə edin. Node.js üzrə cari tələblər üçün onun sənədlərinə baxın.
@@ -47,10 +47,10 @@ Alternativ olaraq repozitoriyanı birbaşa agentinizin bacarıqlar qovluğuna kl
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (şəxsi bacarıqlar)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Tək layihə üçün qovluğu repozitoriyanın daxilində `.claude/skills/` qovluğuna yerləşdirin. Skriptlərə yalnız Python 3 və standart kitabxana lazımdır; `build_pdf.py` əlavə olaraq Chromium əsaslı brauzer tələb edir.

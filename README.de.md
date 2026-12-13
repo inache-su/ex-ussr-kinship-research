@@ -38,7 +38,7 @@ Versionsgeschichte: [Änderungsprotokoll](references/changelog.md).
 Wenn Node.js installiert ist, können Sie die optionale [Skills CLI](https://github.com/vercel-labs/skills) verwenden:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 Mit der CLI wählen Sie Ihren Agenten aus; standardmäßig installiert sie die Fähigkeit im aktuellen Projekt. Fügen Sie `-g` für eine persönliche, projektübergreifende Installation hinzu. Die aktuellen Node.js-Anforderungen finden Sie in ihrer Dokumentation.
@@ -47,10 +47,10 @@ Alternativ klonen Sie das Repository direkt in den Skills-Ordner Ihres Agenten:
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (persönliche Fähigkeiten)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Für ein einzelnes Projekt legen Sie den Ordner innerhalb des Repositorys unter `.claude/skills/` ab. Die Skripte benötigen nur Python 3 und die Standardbibliothek; `build_pdf.py` braucht zusätzlich einen Chromium-basierten Browser.

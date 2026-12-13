@@ -38,7 +38,7 @@ Istoricul versiunilor: [jurnalul modificărilor](references/changelog.md).
 Cu Node.js instalat, puteți folosi opțional [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI vă permite să alegeți agentul și instalează implicit în proiectul curent; adăugați `-g` pentru o instalare personală disponibilă în toate proiectele. Consultați documentația sa pentru cerințele Node.js actuale.
@@ -47,10 +47,10 @@ Alternativ, clonați depozitul direct în directorul de skill-uri al agentului:
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (skill-uri personale)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Pentru un singur proiect, puneți directorul în `.claude/skills/` din depozit. Scripturile necesită numai Python 3 și biblioteca standard; `build_pdf.py` necesită și un browser bazat pe Chromium.

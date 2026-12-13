@@ -38,7 +38,7 @@ Laidų istorija: [pakeitimų žurnalas](references/changelog.md).
 Įdiegus Node.js, galima pasirinktinai naudoti [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI leidžia pasirinkti agentą ir pagal numatytuosius nustatymus įdiegia į dabartinį projektą; pridėkite `-g`, jei norite asmeninio diegimo visiems projektams. Dabartinius Node.js reikalavimus žr. jo dokumentacijoje.
@@ -47,10 +47,10 @@ Arba klonuokite saugyklą tiesiai į agento įgūdžių aplanką:
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (asmeniniai įgūdžiai)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Vienam projektui aplanką įdėkite į saugyklos `.claude/skills/`. Scenarijams pakanka Python 3 ir standartinės bibliotekos; `build_pdf.py` dar reikia Chromium pagrindu sukurtos naršyklės.

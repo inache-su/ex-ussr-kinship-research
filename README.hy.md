@@ -38,7 +38,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Белару
 Node.js-ը տեղադրելուց հետո ցանկության դեպքում կարող եք օգտագործել [Skills CLI](https://github.com/vercel-labs/skills)-ը՝
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI-ն թույլ է տալիս ընտրել գործակալին և լռելյայն տեղադրում է ընթացիկ նախագծում. անձնական՝ բոլոր նախագծերում օգտագործվող տեղադրման համար ավելացրեք `-g`։ Node.js-ի ընթացիկ պահանջները տե՛ս դրա փաստաթղթերում։
@@ -47,10 +47,10 @@ CLI-ն թույլ է տալիս ընտրել գործակալին և լռելյ�
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (անձնական հմտություններ)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Մեկ նախագծի համար պանակը տեղադրեք պահոցի ներսում գտնվող `.claude/skills/`-ում։ Սկրիպտներին անհրաժեշտ են միայն Python 3-ն ու ստանդարտ գրադարանը, իսկ `build_pdf.py`-ին՝ նաև Chromium-ի վրա հիմնված դիտարկիչ։

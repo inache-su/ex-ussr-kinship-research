@@ -37,7 +37,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Белару
 Агар Node.js насб бошад, метавонед аз [Skills CLI](https://github.com/vercel-labs/skills)-и ихтиёрӣ истифода баред:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI имкон медиҳад агенти худро интихоб кунед ва одатан дар лоиҳаи ҷорӣ насб мекунад; барои насби шахсӣ дар ҳамаи лоиҳаҳо `-g` илова кунед. Талаботи кунунии Node.js-ро дар ҳуҷҷатҳои он бинед.
@@ -46,10 +46,10 @@ CLI имкон медиҳад агенти худро интихоб кунед 
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (малакаҳои шахсӣ)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Барои як лоиҳа ҷузвдонро дар `.claude/skills/`-и дохили репозиторий ҷойгир кунед. Скриптҳо танҳо Python 3 ва китобхонаи стандартиро талаб мекунанд; барои `build_pdf.py` браузери асосаш Chromium низ лозим аст.

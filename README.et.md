@@ -38,7 +38,7 @@ Väljalasete ajalugu: [muudatuste logi](references/changelog.md).
 Kui Node.js on paigaldatud, võite kasutada valikulist [Skills CLI-d](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI võimaldab valida agendi ja paigaldab vaikimisi praegusesse projekti; lisage `-g`, et paigaldada oskus isiklikuks kasutamiseks kõigis projektides. Kehtivad Node.js-i nõuded leiate selle dokumentatsioonist.
@@ -47,10 +47,10 @@ Teise võimalusena kloonige hoidla otse oma agendi oskuste kausta:
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (isiklikud oskused)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Ühe projekti puhul pange kaust hoidla sisse `.claude/skills/` alla. Skriptid vajavad ainult Python 3 ja standardteeki; `build_pdf.py` vajab lisaks Chromiumil põhinevat brauserit.

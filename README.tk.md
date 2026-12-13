@@ -37,7 +37,7 @@ Goýberilişleriň taryhy: [üýtgeşmeler gündeligi](references/changelog.md).
 Node.js gurnalan bolsa, goşmaça [Skills CLI](https://github.com/vercel-labs/skills) guralyny ulanyp bilersiňiz:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI agentiňizi saýlamaga mümkinçilik berýär we adaty ýagdaýda häzirki taslama gurýar; ähli taslamalarda şahsy ulanmak üçin `-g` goşuň. Node.js boýunça häzirki talaplary onuň resminamalaryndan görüň.
@@ -46,10 +46,10 @@ CLI agentiňizi saýlamaga mümkinçilik berýär we adaty ýagdaýda häzirki t
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (şahsy başarnyklar)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Bir taslama üçin bukjany repozitoriýanyň içindäki `.claude/skills/` ýerine goýuň. Skriptlere diňe Python 3 we standart kitaphana gerek; `build_pdf.py` üçin Chromium esasly brauzer hem zerur.

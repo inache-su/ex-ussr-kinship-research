@@ -37,7 +37,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Белару
 Node.js がインストールされていれば、オプションの [Skills CLI](https://github.com/vercel-labs/skills) を使用できます:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI ではエージェントを選択でき、デフォルトでは現在のプロジェクトにインストールされます。プロジェクトをまたいで使う個人用のインストールにするには `-g` を追加してください。現在の Node.js の要件については、CLI のドキュメントを参照してください。
@@ -46,10 +46,10 @@ CLI ではエージェントを選択でき、デフォルトでは現在のプ�
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (personal skills)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 単一のプロジェクトで使う場合は、リポジトリ内の `.claude/skills/` にフォルダーを置いてください。ほとんどのスクリプトに必要なのは Python 3 と標準ライブラリだけです。オプションの `scan_montage.py` ヘルパーには Pillow が、`build_pdf.py` には Chromium ベースのブラウザーが必要です。

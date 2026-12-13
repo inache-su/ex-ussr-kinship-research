@@ -40,7 +40,7 @@ Sürüm geçmişi: [değişiklik günlüğü](references/changelog.md).
 Node.js kuruluysa, isteğe bağlı [Skills CLI](https://github.com/vercel-labs/skills) ile kurabilirsiniz:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI, kullandığınız ajanı seçmenize izin verir ve varsayılan olarak geçerli projeye kurar; tüm projelerde kişisel kurulum için `-g` ekleyin. Güncel Node.js gereksinimleri için CLI'nin belgelerine bakın.
@@ -49,10 +49,10 @@ Alternatif olarak depoyu doğrudan ajanınızın beceri klasörüne klonlayabili
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (kişisel beceriler)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Tek bir proje için klasörü deponun içindeki `.claude/skills/` klasörüne koyun. Betiklerin çoğu yalnız Python 3 ve standart kütüphane ister. İsteğe bağlı `scan_montage.py` yardımcısı Pillow ister; `build_pdf.py` ise Chromium tabanlı bir tarayıcı ister.

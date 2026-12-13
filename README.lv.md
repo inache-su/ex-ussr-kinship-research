@@ -38,7 +38,7 @@ Laidienu vēsture: [izmaiņu žurnāls](references/changelog.md).
 Ja instalēts Node.js, varat izmantot izvēles [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI ļauj izvēlēties aģentu un pēc noklusējuma instalē pašreizējā projektā; pievienojiet `-g` personīgai instalācijai visos projektos. Pašreizējās Node.js prasības skatiet tā dokumentācijā.
@@ -47,10 +47,10 @@ Vai arī klonējiet repozitoriju tieši aģenta prasmju mapē:
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (personīgās prasmes)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Vienam projektam ievietojiet mapi repozitorija `.claude/skills/` mapē. Skriptiem nepieciešams tikai Python 3 un standarta bibliotēka; `build_pdf.py` vajadzīgs arī Chromium saimes pārlūks.

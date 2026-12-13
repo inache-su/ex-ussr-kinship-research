@@ -38,7 +38,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Белару
 Калі ўсталяваны Node.js, можна скарыстацца неабавязковым [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI дазваляе выбраць агента і звычайна ўсталёўвае навык у бягучы праект; дадайце `-g` для асабістага ўсталявання ва ўсіх праектах. Актуальныя патрабаванні да Node.js прыведзеныя ў яго дакументацыі.
@@ -47,10 +47,10 @@ CLI дазваляе выбраць агента і звычайна ўстал�
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (асабістыя навыкі)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Для аднаго праекта змясціце папку ў `.claude/skills/` унутры рэпазіторыя. Скрыптам патрэбныя толькі Python 3 і стандартная бібліятэка; `build_pdf.py` таксама патрэбны браўзер на аснове Chromium.

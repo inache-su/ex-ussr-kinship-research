@@ -37,7 +37,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Белару
 Node.js орнотулган болсо, кошумча [Skills CLI](https://github.com/vercel-labs/skills) куралын колдонсоңуз болот:
 
 ```bash
-npx skills add https://github.com/DenisSergeevitch/ex-ussr-kinship-research
+npx skills add https://github.com/inache-su/ex-ussr-kinship-research
 ```
 
 CLI агентиңизди тандоого мүмкүндүк берип, демейкиде учурдагы долбоорго орнотот; бардык долбоорлордо жеке колдонуу үчүн `-g` кошуңуз. Node.js боюнча учурдагы талаптарды анын документтеринен караңыз.
@@ -46,10 +46,10 @@ CLI агентиңизди тандоого мүмкүндүк берип, де�
 
 ```bash
 # Codex
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.codex/skills/ex-ussr-kinship-research
 
 # Claude Code (жеке көндүмдөр)
-git clone https://github.com/DenisSergeevitch/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
+git clone https://github.com/inache-su/ex-ussr-kinship-research ~/.claude/skills/ex-ussr-kinship-research
 ```
 
 Бир долбоор үчүн папканы репозиторий ичиндеги `.claude/skills/` ичине салыңыз. Скрипттерге Python 3 жана стандарттык китепкана гана керек; `build_pdf.py` үчүн Chromium негизиндеги браузер да талап кылынат.
