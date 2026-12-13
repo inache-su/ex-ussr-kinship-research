@@ -58,7 +58,7 @@ class BuildTree(unittest.TestCase):
 
     def build(self, *extra: str) -> tuple[subprocess.CompletedProcess, str]:
         proc = subprocess.run([sys.executable, str(SCRIPTS / "build_tree.py"), "--case-dir", str(self.case), *extra],
-                              capture_output=True, text=True)
+                              capture_output=True, encoding="utf-8")
         out = self.case / ("tree-shared.html" if "--shared" in extra else "tree.html")
         return proc, out.read_text(encoding="utf-8") if out.exists() else ""
 
