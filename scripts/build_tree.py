@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 from audit_evidence import split_ids
-from research_common import atomic_bytes
+from research_common import atomic_bytes, configure_utf8_stdio
 
 PARENT = "parent-of"
 SAME_ROW = {"spouse-of", "sibling-of"}
@@ -281,6 +281,7 @@ def build(case_dir: Path, shared: bool) -> tuple[str, dict[str, int]]:
 
 
 def main() -> int:
+    configure_utf8_stdio()
     parser = argparse.ArgumentParser(description="Строит интерактивную HTML-карту семьи из реестров дела.")
     parser.add_argument("--case-dir", required=True, help="Директория дела")
     parser.add_argument("--out", help="Файл страницы; по умолчанию tree.html (tree-shared.html с --shared) в деле")
