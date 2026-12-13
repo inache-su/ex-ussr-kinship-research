@@ -86,6 +86,7 @@ python3 scripts/hash_artifact.py ~/kinship-cases/my-case/scans/marriage-1902.jpg
 python3 scripts/audit_evidence.py --case-dir ~/kinship-cases/my-case             # check registers before the final report
 python3 scripts/build_tree.py --case-dir ~/kinship-cases/my-case                # interactive HTML family map
 python3 scripts/build_tree.py --case-dir ~/kinship-cases/my-case --shared       # map with living people's details hidden
+python3 scripts/build_tree.py --case-dir ~/kinship-cases/my-case --title "Ivanovs and Petrovs"  # map with a family heading
 python3 scripts/analyze_gedcom.py ~/kinship-cases/my-case/tree.ged              # leads to check in a GEDCOM tree
 ```
 

@@ -11,8 +11,12 @@ const svg = $('tree');
 const ns = 'http://www.w3.org/2000/svg';
 const textMeasure = document.createElement('canvas').getContext('2d');
 const cardW = treeData.cardWidth;
-const cardH = treeData.cardHeight;
+// Карточка ниже, чем в данных сборщика: строки ряда берутся из treeData, высоту задаёт атлас.
+const cardH = 76;
+const CARD_FONT = "600 15px 'Golos Text', Arial, sans-serif";
+const FAN_RINGS = [96, 96, 92, 84, 78];
 let scale = 1;
+let fanSelectedId = null;
 let selectedId = null;
 let activeBranch = 'all';
 let focusOrigin = null;
@@ -26,28 +30,82 @@ let currentPath = null;
 let diagram = null;
 
 
-const SVG_STYLE = `
-  .graph-section{font:500 22px Literata,Georgia,serif;fill:#4f5b57}
-  .person{cursor:pointer;outline:none}.person .card{fill:#fffdf8;stroke:#b9ae98;stroke-width:1.2}
-  .person:hover .card,.person:focus-visible .card{stroke:#1d5c57;stroke-width:3}
-  .person.selected .card{fill:#ddeae5;stroke:#1d5c57;stroke-width:2.8}.person.related .card{stroke:#7a827d;stroke-width:1.8}
-  .person.search-hit .card{stroke:#8a5a0e;stroke-width:3}.person.root .card{stroke:#7e5416;stroke-width:2}
-  .card-name{font:600 16px Literata,Georgia,serif;fill:#1c2826}
-  .card-life{font:13px 'Golos Text',Arial,sans-serif;fill:#4f5b57}
-  .card-root-label{font:500 10px 'Golos Text',Arial,sans-serif;fill:#7e5416}
-  .provisional-mark{fill:#8a5a0e}.card-version{font:11px 'Golos Text',Arial,sans-serif;fill:#8a5a0e}
-  .edge{cursor:pointer;outline:none}.edge-line{fill:none;stroke:#56625e;stroke-width:1.8}
-  .edge-underlay{fill:none;stroke:#efeadf;stroke-width:7}.edge-hit{fill:none;stroke:transparent;stroke-width:15}
-  .edge.document .edge-line{stroke:#1d5c57}.edge.hypothesis .edge-line{stroke:#8a5a0e;stroke-dasharray:8 5}
-  .edge.spiritual .edge-line,.edge.godparent .edge-line{stroke:#6a4e79;stroke-dasharray:2 5}.edge.unplaced .edge-line{stroke:#4f5b57;stroke-dasharray:2 6}
-  .edge.step .edge-line{stroke-dasharray:5 5}.edge.active .edge-line,.edge:focus-visible .edge-line,.edge:hover .edge-line{stroke-width:3.5}
-  .edge-label{font:11px 'Golos Text',Arial,sans-serif;fill:#4f5b57;pointer-events:none}
-  .edge-caption{cursor:pointer;outline:none}.edge-caption rect{fill:#efeadf}
-  .edge-caption:focus-visible rect,.edge-caption:hover rect{stroke:#1d5c57;stroke-width:1.5}
-  .edge-caption.spiritual .edge-label{fill:#6a4e79}
+const BADGE_STYLE = `
+  .badge circle{fill:#fffdf6;stroke:#105553;stroke-width:1.3}
+  .badge path{fill:none;stroke:#073f40;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .badge.single circle{stroke:#315a73}.badge.single path{stroke:#315a73}
+  .badge.hypothesis circle{stroke:#b43d25;stroke-dasharray:2.6 2}
+  .badge text{font:600 13px 'Golos Text',Arial,sans-serif;fill:#9f3f25}
+`;
+const SVG_STYLE = BADGE_STYLE + `
+  .gen-band{fill:#f2f5ef}.gen-label{font:500 17px 'IBM Plex Mono',monospace;fill:#b43d25}
+  .graph-section{font:600 13px 'Golos Text',Arial,sans-serif;fill:#105553}
+  .person{cursor:pointer;outline:none}.person .card{fill:#fffdf6;stroke:#cbd7ca;stroke-width:1.2}
+  .person:hover .card,.person:focus-visible .card{fill:#e6eee5;stroke:#105553;stroke-width:1.6}
+  .person:focus-visible .card{stroke:#2254ae;stroke-width:2.4}
+  .person.related .card{stroke:#105553;stroke-width:1.6}
+  .person.search-hit .card{stroke:#2254ae;stroke-width:2.4}
+  .person.root .card{fill:#073f40;stroke:#073f40}.person.root .card-name{fill:#fffdf6}.person.root .card-life{fill:#cee2df}
+  .person.selected .card{fill:#ffcc70;stroke:#b43d25;stroke-width:2}.person.selected .card-name{fill:#102f30}.person.selected .card-life{fill:#2a4847}
+  .card-name{font:600 15px 'Golos Text',Arial,sans-serif;fill:#102f30}
+  .card-life{font:500 12px 'IBM Plex Mono',monospace;fill:#496563}
+  .provisional-mark{fill:#b43d25}
+  .edge{cursor:pointer;outline:none}.edge-line{fill:none;stroke:#496563;stroke-width:1.8}
+  .edge-underlay{fill:none;stroke:#faf9f1;stroke-width:7}.edge-hit{fill:none;stroke:transparent;stroke-width:15}
+  .edge.document .edge-line{stroke:#105553;stroke-width:2}.edge.hypothesis .edge-line{stroke:#b43d25;stroke-dasharray:6 5}
+  .edge.spouse.document .edge-underlay{stroke:#105553;stroke-width:6.5}.edge.spouse.document .edge-line{stroke:#faf9f1;stroke-width:2}
+  .edge.spiritual .edge-line,.edge.godparent .edge-line{stroke:#665177;stroke-dasharray:2 5}.edge.unplaced .edge-line{stroke:#496563;stroke-dasharray:2 6}
+  .edge.step .edge-line{stroke-dasharray:5 5}.edge.active .edge-line,.edge:focus-visible .edge-line,.edge:hover .edge-line{stroke-width:3.2}
+  .edge.spouse.document.active .edge-underlay,.edge.spouse.document:hover .edge-underlay{stroke-width:8}
+  .edge-label{font:500 12px 'Golos Text',Arial,sans-serif;fill:#496563;pointer-events:none}
+  .edge-caption{cursor:pointer;outline:none}.edge-caption rect{fill:#faf9f1}
+  .edge-caption:focus-visible rect,.edge-caption:hover rect{stroke:#105553;stroke-width:1.5}
+  .edge-caption.hypothesis .edge-label{fill:#b43d25}.edge-caption.spiritual .edge-label{fill:#665177}
   .view-hidden,.is-filtered{display:none}
 `;
+const FAN_STYLE = BADGE_STYLE + `
+  .fan-base{fill:#fffdf6;opacity:.94}.fan-medal{fill:#faf9f1;stroke:#fffdf6;stroke-width:8}
+  .fan-tick{fill:none;stroke:#105553;stroke-width:1;opacity:.5}.fan-tick.strong{stroke-width:1.8;opacity:.9}
+  .fan-sector{outline:none}.fan-cell{stroke:#fffdf6;stroke-width:3;cursor:pointer}
+  .fan-sector.confirmed .fan-cell{fill:#8cc6b1}.fan-sector.single .fan-cell{fill:#d5e4bc}.fan-sector.deep.single .fan-cell{fill:#dceacd}
+  .fan-sector.hypothesis .fan-cell{fill:#f8d8b6;stroke:#b43d25;stroke-width:1.6;stroke-dasharray:5 4}
+  .fan-sector.empty .fan-cell{fill:#f2f3ea;cursor:default}
+  .fan-sector.g1:not(.empty) .fan-cell{fill:#073f40}
+  .fan-sector:not(.empty):hover .fan-cell,.fan-sector:focus-visible .fan-cell{stroke:#105553;stroke-width:2.5;stroke-dasharray:none}
+  .fan-sector:focus-visible .fan-cell{stroke:#2254ae;stroke-width:3}
+  #fan .fan-sector.selected .fan-cell{fill:#ffcd73;stroke:#b43d25;stroke-width:2;stroke-dasharray:none}
+  .fan-name{font-family:Literata,Georgia,serif;font-weight:600;fill:#102f30;pointer-events:none}
+  .fan-life{font:500 12px 'IBM Plex Mono',monospace;fill:#2a4847;pointer-events:none}
+  .fan-sector.small .fan-life{font-size:10px}
+  .fan-sector.g1 .fan-name{fill:#fffdf6}.fan-sector.g1 .fan-life{fill:#e2eee2}
+  .fan-sector.selected .fan-name{fill:#102f30}.fan-sector.selected .fan-life{fill:#2a4847}
+  .fan-unknown{fill:#faf9f1;stroke:#9ab0a7;stroke-width:1.2}.fan-q{font:500 18px 'Golos Text',Arial,sans-serif;fill:#496563}
+  .fan-sector .badge{pointer-events:none}
+`;
 $('svg-styles').textContent = SVG_STYLE;
+const BADGE_ICON = {confirmed: 'M-6.5 .6l2.6 2.6 5.4-5.6M-.9 3.2l.6.6 5.6-5.8', single: 'M-3.6-5h4.6l2.6 2.6V5h-7.2zM-1.6-.3h3.2M-1.6 2.3h3.2'};
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+
+function evidenceOf(edge) {
+  if (!edge) return 'none';
+  if (edge.status === 'hypothesis' || edge.status === 'contradicted') return edge.status;
+  return /corroborated/.test(edge.evidenceStatus || '') ? 'confirmed' : 'single';
+}
+
+function svgBadge(kind, x, y, size = 1) {
+  const group = element('g', {class: 'badge ' + kind, transform: `translate(${x} ${y}) scale(${size})`});
+  group.append(element('circle', {r: 10}));
+  if (kind === 'hypothesis') group.append(element('text', {y: 4.6, 'text-anchor': 'middle'}, '?'));
+  else if (BADGE_ICON[kind]) group.append(element('path', {d: BADGE_ICON[kind]}));
+  return group;
+}
+
+function htmlBadge(kind) {
+  const mark = htmlElement('i', 'badge ' + kind); mark.setAttribute('aria-hidden', 'true');
+  const wrapper = htmlElement('span', 'badge-wrap'); wrapper.append(mark);
+  if (ui[kind]) wrapper.append(htmlElement('span', 'sr-only', ui[kind]));
+  return wrapper;
+}
 
 function element(tag, attributes = {}, text = null) {
   const node = document.createElementNS(ns, tag);
@@ -77,7 +135,7 @@ function normalize(value) {
   return value.normalize('NFKC').toLocaleLowerCase('ru').replaceAll('ё', 'е');
 }
 
-function wrap(value, limit = treeData.cardWidth - 32, font = '600 16px Literata, Georgia, serif') {
+function wrap(value, limit = treeData.cardWidth - 28, font = CARD_FONT) {
   textMeasure.font = font;
   const lines = [''];
   for (const word of value.split(/\s+/)) {
@@ -109,7 +167,11 @@ function initializeCopy() {
   document.querySelectorAll('[data-label]').forEach((node) => { node.setAttribute('aria-label', ui[node.dataset.label]); });
   document.querySelectorAll('[data-placeholder]').forEach((node) => { node.placeholder = ui[node.dataset.placeholder]; });
   $('data-date').textContent = ui.dataDate;
-  $('summary').textContent = `${countLabel(people.size, ui.peopleForms)}, ${countLabel(Math.max(0, ...treeData.people.map((person) => generationDepth(person.id))), ui.generationForms)}`;
+  const generations = Math.max(0, ...treeData.people.map((person) => generationDepth(person.id)));
+  $('summary').textContent = `${countLabel(people.size, ui.peopleForms)}, ${countLabel(generations, ui.generationForms)}`;
+  $('fan-summary').textContent = `${countLabel(people.size, ui.peopleForms)} · ${countLabel(generations, ui.generationForms)}`;
+  const [first, ...rest] = (treeData.familyTitle || ui.title).split(/\s+(?=и\s)/);
+  $('fan-title').replaceChildren(htmlElement('span', null, first), ...rest.map((part) => htmlElement('em', null, part)));
   $('root-name').textContent = fullName(people.get(rootId));
   for (const [id, label] of Object.entries(treeData.branches)) {
     const option = htmlElement('option', null, label); option.value = id; $('branch').append(option);
@@ -224,12 +286,13 @@ function placeDiagramLabels() {
     occupied.push(box);return {...box,lines,size,ascent,lineHeight};
   }
   function draw(parent,box,className){
-    parent.append(element('rect',{x:box.x,y:box.y,width:box.width,height:box.height,rx:3,fill:'#efeadf'}));
+    parent.append(element('rect',{x:box.x,y:box.y,width:box.width,height:box.height,rx:3,fill:'#faf9f1'}));
     const label=element('text',{x:box.x+6,y:box.y+box.ascent+4,class:className});
     box.lines.forEach((line,i)=>label.append(element('tspan',{x:box.x+6,dy:i?box.lineHeight:0},line+(i<box.lines.length-1?' ':''))));parent.append(label);
   }
   for(const section of diagram.sections){
-    const box=place(section.text,'500 22px Literata, Georgia, serif',22,section.x,[section.y,section.y-28,section.y-56,section.y-84],8,diagram.width-8);
+    const text=section.text.toLocaleUpperCase('ru');
+    const box=place(text,"600 13px 'Golos Text', Arial, sans-serif",13,section.x,[section.y,section.y-28,section.y-56,section.y-84],8,diagram.width-8);
     const group=element('g',{'data-section-label':section.text});draw(group,box,'graph-section');$('sections').append(group);
   }
   for(const edge of drawnRelationships){
@@ -237,7 +300,7 @@ function placeDiagramLabels() {
     if(!caption)continue;
     const route=diagram.routes.get(edge.id),left=Math.min(route.points[1][0],route.points[2][0]),right=Math.max(route.points[1][0],route.points[2][0]);
     const ideal=edge.labelX??(left+right)/2;
-    const box=place(caption,"11px 'Golos Text', Arial, sans-serif",11,ideal-90,[route.rail-8,route.rail+46],left+6,right-6);
+    const box=place(caption,"500 12px 'Golos Text', Arial, sans-serif",12,ideal-90,[route.rail-8,route.rail+46],left+6,right-6);
     const group=element('g',{id:'label-'+edge.id,class:'edge-caption '+edge.status,'data-edge-label':edge.id,role:'button',tabindex:0,'aria-label':caption});draw(group,box,'edge-label');
     group.addEventListener('click',()=>showRelationship(edge));group.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showRelationship(edge);}});
     $('edge-labels').append(group);
@@ -245,18 +308,26 @@ function placeDiagramLabels() {
 }
 
 function renderGraph() {
-  diagram=layoutDiagram({...treeData,relationships:drawnRelationships});
+  diagram=layoutDiagram({...treeData,cardHeight:cardH,relationships:drawnRelationships});
   if(!$('edge-labels'))svg.insertBefore(element('g',{id:'edge-labels'}),$('nodes'));
   svg.insertBefore($('sections'),$('edge-labels'));
   svg.setAttribute('viewBox', `0 0 ${diagram.width} ${diagram.height}`);
   svg.querySelector(':scope > rect')?.remove();
-  svg.insertBefore(element('rect', {x:0,y:0,width:diagram.width,height:diagram.height,fill:'#efeadf'}),svg.firstChild);
-  for (const id of ['sections','edge-labels','edges','nodes']) $(id).replaceChildren();
+  svg.insertBefore(element('rect', {x:0,y:0,width:diagram.width,height:diagram.height,fill:'#faf9f1'}),svg.firstChild);
+  for (const id of ['bands','sections','edge-labels','edges','nodes']) $(id).replaceChildren();
+  const rows=new Map();
+  for(const person of treeData.people){const y=diagram.positions.get(person.id).y;if(!rows.has(y))rows.set(y,new Set());if(person.generation)rows.get(y).add(person.generation);}
+  [...rows.keys()].sort((a,b)=>a-b).forEach((y,index)=>{
+    if(index%2===0)$('bands').append(element('rect',{x:0,y:y-28,width:diagram.width,height:cardH+56,class:'gen-band'}));
+    // Номер поколения ставим, только если в ряду нет людей из разных поколений.
+    const generations=rows.get(y);if(generations.size===1)$('bands').append(element('text',{x:20,y:y+cardH/2+6,class:'gen-label'},ROMAN[[...generations][0]-1]??''));
+  });
   for (const edge of drawnRelationships) {
     const title=`${ui.relationNames[edge.kind]}: ${fullName(people.get(edge.from))}, ${fullName(people.get(edge.to))}. ${ui[edge.status]}`;
     const group=element('g',{class:`edge ${edge.status} ${edge.kind}`,'data-edge':edge.id,role:'button',tabindex:'0','aria-label':title});
     group.append(element('title',{},title+(edge.note?'. '+edge.note:'')));
     for (const className of ['edge-underlay','edge-line','edge-hit']) group.append(element('path',{d:edgePath(edge),class:className}));
+    if(edge.kind==='parent'||edge.kind==='spouse'){const points=diagram.routes.get(edge.id).points,[x1,y1]=points.at(-2),[x2,y2]=points.at(-1);group.append(svgBadge(evidenceOf(edge),(x1+x2)/2,(y1+y2)/2,.9));}
     group.addEventListener('click',()=>showRelationship(edge));
     group.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showRelationship(edge);}});
     $('edges').append(group);
@@ -266,19 +337,104 @@ function renderGraph() {
     const position=diagram.positions.get(person.id);
     const group=element('g',{class:'person'+(isRoot?' root':''),'data-id':person.id,'data-family':person.family,transform:`translate(${position.x} ${position.y})`,role:'button',tabindex:'0','aria-label':`${fullName(person)}. ${person.role}. ${person.life}`});
     group.append(element('title',{},fullName(person)+'. '+person.role));
-    group.append(element('rect',{width:cardW,height:cardH,rx:6,class:'card'}));
-    if(isRoot){group.append(element('rect',{x:12,y:9,width:115,height:17,rx:3,fill:'#f1e4cc'}));group.append(element('text',{x:18,y:21,class:'card-root-label'},ui.rootShort));}
-    const name=[person.name,person.patronymic,person.surname].filter(Boolean).join(' ');
-    const lines=wrap(name);
-    lines.slice(0,3).forEach((line,index)=>group.append(element('text',{x:14,y:(isRoot?46:28)+index*21,class:'card-name'},line)));
-    const lifeY=Math.max(isRoot?94:83,(isRoot?46:28)+Math.min(lines.length,3)*21+6);
-    wrap(person.life,cardW-32,"13px 'Golos Text', Arial, sans-serif").slice(0,2).forEach((line,index)=>group.append(element('text',{x:14,y:Math.min(lifeY,cardH-24)+index*16,class:'card-life'},line)));
-    if(person.provisional)group.append(element('path',{d:`M${cardW-20} 11 l7 13 h-14 Z`,class:'provisional-mark'}));
+    group.append(element('rect',{width:cardW,height:cardH,rx:10,class:'card'}));
+    const all=wrap([person.name,person.patronymic,person.surname].filter(Boolean).join(' ')),lines=all.slice(0,2);
+    if(all.length>2)lines[1]=lines[1].replace(/.$/,'…');
+    const top=person.life?(lines.length>1?24:31):(lines.length>1?33:43);
+    lines.forEach((line,index)=>group.append(element('text',{x:cardW/2,y:top+index*19,class:'card-name','text-anchor':'middle'},line)));
+    if(person.life)group.append(element('text',{x:cardW/2,y:top+(lines.length-1)*19+23,class:'card-life','text-anchor':'middle'},person.life));
+    if(person.provisional)group.append(element('path',{d:`M${cardW-20} 9 l6 11 h-12 Z`,class:'provisional-mark'}));
     group.addEventListener('click',()=>showPerson(person.id));
     group.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showPerson(person.id);}});
     $('nodes').append(group);
   }
   placeDiagramLabels();
+}
+
+function parentsOf(id) {
+  return drawnRelationships.filter((edge)=>edge.kind==='parent'&&edge.to===id&&($('show-hypotheses').checked||edge.status!=='hypothesis'))
+    .sort((a,b)=>(a.status==='hypothesis')-(b.status==='hypothesis')||a.from.localeCompare(b.from)).slice(0,2);
+}
+
+function fanLevels(root) {
+  // Слот: {id, edge} — известный предок, {} — родитель не установлен, null — ветвь выше неизвестна.
+  const levels=[[{id:root}]];
+  for(let g=1;g<=FAN_RINGS.length;g++){
+    const row=levels[g-1].flatMap((slot)=>{if(!slot?.id)return [null,null];const edges=parentsOf(slot.id);return [0,1].map((i)=>edges[i]?{id:edges[i].from,edge:edges[i]}:{});});
+    if(!row.some((slot)=>slot?.id))break;
+    levels.push(row);
+  }
+  return levels;
+}
+
+function renderFan() {
+  const fan=$('fan'),levels=fanLevels(rootId),depth=levels.length-1,radii=[92];
+  FAN_RINGS.slice(0,depth).forEach((width)=>radii.push(radii.at(-1)+width));
+  const R=radii.at(-1),pad=34,cx=R+pad,cy=R+pad,W=2*cx,H=Math.round(cy+Math.max(R*.81+pad,radii[0]+150));
+  fan.replaceChildren(element('style',{},FAN_STYLE));fan.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const stage=$('fan-stage');stage.style.aspectRatio=`${W} / ${H}`;stage.style.setProperty('--fan-ratio',W/H);
+  const point=(angle,r)=>[cx+r*Math.sin(angle*Math.PI/180),cy-r*Math.cos(angle*Math.PI/180)];
+  const at=(angle,r)=>point(angle,r).map((v)=>v.toFixed(1)).join(' ');
+  const sector=(a0,a1,r0,r1)=>{const large=a1-a0>180?1:0;return `M${at(a0,r1)}A${r1} ${r1} 0 ${large} 1 ${at(a1,r1)}L${at(a1,r0)}A${r0} ${r0} 0 ${large} 0 ${at(a0,r0)}Z`;};
+  fan.append(element('circle',{cx,cy,r:R+10,class:'fan-base'}));
+  let fine='',strong='';
+  for(let i=0;i<=144;i++){const a=-144+i*2,big=i%18===0,segment=`M${at(a,R+(big?14:20))}L${at(a,R+(big?30:i%3===0?27:25))}`;if(big)strong+=segment;else fine+=segment;}
+  fan.append(element('path',{d:fine,class:'fan-tick'}),element('path',{d:strong,class:'fan-tick strong'}));
+  const counts={confirmed:0,single:0,hypothesis:0};
+  levels.forEach((row,g)=>{if(!g)return;
+    const span=288/row.length,r0=radii[g-1],r1=radii[g],rm=(r0+r1)/2,small=g>3;
+    row.forEach((slot,index)=>{
+      const a0=-144+index*span,a1=a0+span,mid=(a0+a1)/2,person=slot?.id&&people.get(slot.id),kind=person?evidenceOf(slot.edge):'empty';
+      const group=element('g',{class:`fan-sector g${g} ${kind}${g>2?' deep':''}${small?' small':''}`});
+      group.append(element('path',{d:sector(a0,a1,r0,r1),class:'fan-cell'}));
+      const [x,y]=point(mid,rm);
+      if(!person){
+        if(slot)group.append(element('title',{},ui.unknownAncestor),element('circle',{cx:x,cy:y,r:Math.min(17,span*rm/360),class:'fan-unknown'}),element('text',{x,y:y+6,'text-anchor':'middle',class:'fan-q'},'?'));
+        fan.append(group);return;
+      }
+      counts[kind]=(counts[kind]||0)+1;
+      const across=small?(r1-r0)-12:Math.min(132,2*rm*Math.sin(Math.min(span,170)*Math.PI/360)-16,(r1-r0)/Math.max(.35,Math.abs(Math.sin(mid*Math.PI/180)))-14);
+      // Длинное слово не режем по буквам, пока его можно уместить меньшим кеглем.
+      let size=small?11:g>1?14:16;
+      const longest=Math.max(...fullName(person).split(/\s+/).map((word)=>{textMeasure.font=`600 ${size}px Literata, Georgia, serif`;return textMeasure.measureText(word).width;}));
+      if(longest>across)size=Math.max(small?9:11,Math.floor(size*across/longest));
+      const all=wrap(fullName(person),across,`600 ${size}px Literata, Georgia, serif`),limit=small?2:3,lines=all.slice(0,limit);
+      if(all.length>limit)lines[limit-1]=lines[limit-1].replace(/.$/,'…');
+      const lineHeight=small?12:g>1?17:19,total=lines.length*lineHeight+(person.life?(small?12:17):0);
+      // Внешние кольца узкие: подписи идут вдоль радиуса, на левой половине разворачиваются, чтобы не стоять вверх ногами.
+      const text=element('g',{transform:small?`translate(${x} ${y}) rotate(${mid<0?mid+90:mid-90})`:`translate(${x} ${y})`});
+      lines.forEach((line,i)=>text.append(element('text',{x:0,y:-total/2+(i+1)*lineHeight-3,'text-anchor':'middle',class:'fan-name','font-size':size},line)));
+      if(person.life)text.append(element('text',{x:0,y:total/2-3,'text-anchor':'middle',class:'fan-life'},person.life));
+      group.append(text);
+      const [bx,by]=point(mid,r0);group.append(svgBadge(kind,bx.toFixed(1),by.toFixed(1),small?.8:1.1));
+      Object.entries({role:'button',tabindex:0,'data-id':person.id,'aria-label':`${fullName(person)}. ${person.life}. ${ui[kind]}`}).forEach(([key,value])=>group.setAttribute(key,value));
+      group.append(element('title',{},`${fullName(person)}${person.life?', '+person.life:''}. ${ui[kind]}`));
+      group.addEventListener('click',()=>selectFan(person.id));group.addEventListener('dblclick',()=>showPerson(person.id));
+      group.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();if(fanSelectedId===person.id)showPerson(person.id);else selectFan(person.id);}});
+      fan.append(group);
+    });
+  });
+  fan.append(element('circle',{cx,cy,r:radii[0],class:'fan-medal'}));
+  const oak=$('fan-oak').style,inner=radii[0]-10;
+  oak.left=`${(cx-inner)/W*100}%`;oak.top=`${(cy-inner)/H*100}%`;oak.width=`${2*inner/W*100}%`;
+  $('fan-root').style.top=`${(cy+radii[0]+14)/H*100}%`;
+  const root=people.get(rootId);$('fan-root-name').textContent=fullName(root);$('fan-root-life').textContent=root?.life||'';
+  $('fan-legend').replaceChildren(...['confirmed','single','hypothesis'].map((kind)=>{const item=htmlElement('li',kind);item.append(htmlBadge(kind),htmlElement('span',null,ui[kind]),htmlElement('b',null,String(counts[kind])));return item;}));
+  selectFan(levels.flat().some((slot)=>slot?.id===fanSelectedId)?fanSelectedId:null);
+}
+
+function selectFan(id) {
+  fanSelectedId=id;
+  $('fan').querySelectorAll('.fan-sector[data-id]').forEach((node)=>{node.classList.toggle('selected',node.dataset.id===id);if(node.dataset.id===id)$('fan').insertBefore(node,$('fan').querySelector('.fan-medal'));});
+  $('fan-selected').hidden=!id;if(!id)return;
+  const person=people.get(id);$('fan-selected-name').textContent=fullName(person);
+  $('fan-selected-life').textContent=[person.life,countLabel(person.sources.length,ui.sourceForms)].filter(Boolean).join(' · ');
+}
+
+function syncCanvas() {
+  const expanded=$('app').classList.contains('profile-expanded'),fan=activeView==='fan';
+  $('app').classList.toggle('fan-mode',fan&&!expanded);
+  viewport.hidden=expanded||fan;$('fan-view').hidden=expanded||!fan;
 }
 
 function renderPeople(query = $('search').value) {
@@ -312,6 +468,7 @@ function surfaceOffset() {
 }
 
 function fitPeople(items) {
+  if(viewport.hidden)return;
   if(!items.length){$('map-status').textContent=ui.emptyView;return;}
   items=items.length===people.size
     ? [{x:0,y:0},{x:diagram.width-cardW,y:diagram.height-cardH}]
@@ -360,11 +517,11 @@ function relationshipLabel(edge, id) {
   return ui[edge.kind === 'unplaced' ? 'unplacedRelation' : edge.kind];
 }
 
-function relativeButton(person, label, status) {
+function relativeButton(person, label, edge) {
   const button=htmlElement('button','relative-button'); button.type='button';
-  const mark=htmlElement('i','relation-mark '+status); mark.setAttribute('aria-hidden','true');
-  const text=htmlElement('span'); text.append(htmlElement('small',null,label),document.createTextNode(fullName(person)));
-  button.append(mark,text); button.addEventListener('click',()=>showPerson(person.id)); return button;
+  const arrow=htmlElement('span','row-arrow','›'); arrow.setAttribute('aria-hidden','true');
+  button.append(htmlElement('strong',null,fullName(person)),htmlElement('span','relative-label',label),edge?htmlBadge(evidenceOf(edge)):htmlElement('span'),arrow);
+  button.addEventListener('click',()=>showPerson(person.id)); return button;
 }
 
 function openDetail() {
@@ -380,12 +537,12 @@ function showPerson(id) {
   setSection('tree');togglePeople(false);$('map-caption').hidden=true;
   if(!visibleIds.has(id)){activeView='all';activeBranch='all';$('branch').value='all';applyView();}
   const person=people.get(id),content=$('detail-content');content.replaceChildren();
-  $('panel-kicker').textContent=ui.personCard;
+  $('panel-kicker').textContent=id===rootId?ui.rootShort:ui.personCard;
   const title=htmlElement('h2',null,fullName(person));title.id='detail-title';content.append(title,htmlElement('div','detail-life',person.life),htmlElement('div','detail-role',person.role));
   if(person.provisional)content.append(htmlElement('p','detail-notice',ui.provisionalNotice));
   const actions=htmlElement('div','profile-actions');
-  const full=htmlElement('button','primary-button',ui.fullProfile);full.addEventListener('click',()=>{const expanded=!$('app').classList.contains('profile-expanded');$('app').classList.toggle('profile-expanded',expanded);viewport.hidden=expanded;full.textContent=expanded?ui.onTree:ui.fullProfile;if(!expanded)requestAnimationFrame(()=>centerPerson(person));});
-  const root=htmlElement('button','secondary-button',ui.makeRoot);root.addEventListener('click',()=>{rootId=id;viewFocusId=id;$('root-name').textContent=fullName(person);renderGraph();applyView();highlight(id);renderPeople();$('map-status').textContent=ui.rootChanged;});
+  const full=htmlElement('button','primary-button',ui.fullProfile);full.addEventListener('click',()=>{const expanded=!$('app').classList.contains('profile-expanded');$('app').classList.toggle('profile-expanded',expanded);syncCanvas();full.textContent=expanded?ui.onTree:ui.fullProfile;if(!expanded)requestAnimationFrame(()=>centerPerson(person));});
+  const root=htmlElement('button','secondary-button',ui.makeRoot);root.addEventListener('click',()=>{rootId=id;viewFocusId=id;$('root-name').textContent=fullName(person);renderGraph();applyView();highlight(id);renderPeople();$('panel-kicker').textContent=ui.rootShort;$('map-status').textContent=ui.rootChanged;});
   actions.append(full,root);content.append(actions);
   const tabs=htmlElement('nav','profile-tabs');tabs.setAttribute('aria-label',ui.profileSections);content.append(tabs);
   const blocks=[];
@@ -401,7 +558,7 @@ function showPerson(id) {
   for(const paragraph of person.bio.split('\n\n')){const para=htmlElement('p');appendLinkedText(para,paragraph);overview.append(para);}
   for(const event of personEvents(person))events.append(eventRow(event,false));
   if(!events.children.length)events.append(htmlElement('p',null,ui.unknownDates));
-  for(const edge of treeData.relationships.filter((e)=>e.from===id||e.to===id)){const other=people.get(edge.from===id?edge.to:edge.from);const button=relativeButton(other,relationshipLabel(edge,id)+'; '+ui[edge.status],edge.status);family.append(button);if(edge.status==='contradicted'){const note=htmlElement('p','detail-notice',edge.note||ui.contradicted);family.append(note);}}
+  for(const edge of treeData.relationships.filter((e)=>e.from===id||e.to===id)){const other=people.get(edge.from===id?edge.to:edge.from);const button=relativeButton(other,relationshipLabel(edge,id),edge);family.append(button);if(edge.status==='contradicted'){const note=htmlElement('p','detail-notice',edge.note||ui.contradicted);family.append(note);}}
   const sources=htmlElement('ul','sources-list');
   for(const source of person.sources){const item=htmlElement('li');item.append(htmlElement('strong',null,source.id),document.createTextNode(source.title+(source.locator?' · '+source.locator:'')));sources.append(item);}
   sourcesBlock.append(sources,htmlElement('p','source-note',ui.descriptionsOnly));
@@ -416,14 +573,14 @@ function showRelationship(edge) {
   const title=htmlElement('h2',null,ui.relationNames[edge.kind]);title.id='detail-title';content.append(title);
   if (edge.evidenceStatus) content.append(htmlElement('p',null,edge.id+' · '+edge.evidenceStatus));
   if (edge.note) content.append(htmlElement('p',edge.status==='hypothesis' ? 'detail-notice' : null,edge.note));
-  content.append(relativeButton(people.get(edge.from),ui.relations,edge.status),relativeButton(people.get(edge.to),ui.relations,edge.status));
+  content.append(relativeButton(people.get(edge.from),relationshipLabel(edge,edge.to),edge),relativeButton(people.get(edge.to),relationshipLabel(edge,edge.from),edge));
   if (edge.sources.length) content.append(htmlElement('p',null,ui.sources+': '+edge.sources.map((s)=>(typeof s === 'string' ? s : s.id)).join('; ')));
   openDetail(); $('detail-panel').scrollTop=0;
 }
 
 function closeDetails(restoreFocus=true) {
   $('app').classList.remove('has-detail');
-  $('app').classList.remove('profile-expanded');viewport.hidden=false;$('detail-panel').hidden=true;
+  $('app').classList.remove('profile-expanded');syncCanvas();$('detail-panel').hidden=true;
   $('back').disabled=activeSection==='tree';
   if(restoreFocus){const target=focusOrigin?.isConnected&&focusOrigin.getClientRects().length?focusOrigin:viewport;target.focus({preventScroll:true});}
 }
@@ -469,15 +626,15 @@ function applyView() {
   if(activeView==='ancestors'||activeView==='descendants')visibleIds=relativesInDirection(viewFocusId,activeView);
   if(activeView==='family')visibleIds=new Set([viewFocusId,...drawnRelationships.filter((e)=>e.from===viewFocusId||e.to===viewFocusId).flatMap((e)=>[e.from,e.to])]);
   if(activeView==='path'&&currentPath)visibleIds=new Set(currentPath.people);
-  if(activeBranch!=='all')visibleIds=new Set([...visibleIds].filter((id)=>people.get(id).family===activeBranch));
+  if(activeBranch!=='all'&&activeView!=='fan')visibleIds=new Set([...visibleIds].filter((id)=>people.get(id).family===activeBranch));
   document.querySelectorAll('.person').forEach((node)=>node.classList.toggle('view-hidden',!visibleIds.has(node.dataset.id)));
   document.querySelectorAll('.edge').forEach((node)=>{const edge=treeData.relationships.find((e)=>e.id===node.dataset.edge);node.classList.toggle('view-hidden',!visibleIds.has(edge.from)||!visibleIds.has(edge.to)||(activeView==='path'&&!currentPath?.edges.includes(edge.id)));node.classList.toggle('is-filtered',!$('show-hypotheses').checked&&edge.status==='hypothesis');});
   document.querySelectorAll('.edge-caption').forEach((node)=>{const edge=svg.querySelector(`[data-edge="${CSS.escape(node.dataset.edgeLabel)}"]`);for(const state of ['view-hidden','is-filtered'])node.classList.toggle(state,edge.classList.contains(state));});
   $('sections').classList.toggle('view-hidden',activeView!=='all'||activeBranch!=='all');
   document.querySelectorAll('[data-view]').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.view===activeView)));
-  $('mobile-view').value=activeView;
-  const label=ui[{all:'all',family:'familyView',ancestors:'ancestors',descendants:'descendants',path:'kinshipPath'}[activeView]];
-  $('view-title').textContent=activeView==='all'?label:`${label}: ${fullName(people.get(viewFocusId))}`;
+  $('mobile-view').value=activeView;syncCanvas();if(activeView==='fan')renderFan();
+  const label=ui[{fan:'fan',all:'all',family:'familyView',ancestors:'ancestors',descendants:'descendants',path:'kinshipPath'}[activeView]];
+  $('view-title').textContent=['all','fan'].includes(activeView)?label:`${label}: ${fullName(people.get(viewFocusId))}`;
   $('map-status').textContent=visibleIds.size===people.size?countLabel(people.size,ui.peopleForms):`${ui.inView}: ${visibleIds.size} / ${people.size}`;
 }
 
@@ -497,8 +654,7 @@ function setSection(section) {
   activeSection=section;$('app').classList.toggle('section-open',section!=='tree');
   $('app').dataset.section=section;
   $('app').classList.remove('search-open');$('mobile-search-button').setAttribute('aria-expanded','false');
-  $('tree-view').hidden=section!=='tree';$('section-view').hidden=section==='tree';
-  document.querySelector('.view-switch').hidden=section!=='tree';
+  $('tree-view').hidden=section!=='tree';$('section-view').hidden=section==='tree';$('app').classList.toggle('fan-mode',section==='tree'&&activeView==='fan');
   $('mobile-view').hidden=section!=='tree';
   document.querySelector('.filters-menu').hidden=section!=='tree';
   $('search').placeholder=section==='archive'?ui.searchArchivePlaceholder:ui.searchPlaceholder;
@@ -513,14 +669,15 @@ function setSection(section) {
 function renderSection() {
   const container=$('section-content');container.replaceChildren();
   const key={people:'people',places:'places',time:'time',archive:'archive'}[activeSection];
-  $('section-title').textContent=ui[key];$('section-kicker').textContent=ui.families;
+  $('section-title').textContent=key==='time'?ui.timeTitle:ui[key];$('section-kicker').textContent=`${ui.fanKicker} / ${countLabel(people.size,ui.peopleForms)}`;
   $('section-description').textContent=ui[key+'Description'];
   const query=$('search').value,list=treeData.people.filter((p)=>activeBranch==='all'||p.family===activeBranch);
   if(activeSection==='people'){
     const results=list.filter((p)=>matchesPerson(p,query)).sort((a,b)=>fullName(a).localeCompare(fullName(b),'ru'));
     const toolbar=htmlElement('div','catalogue-toolbar');toolbar.append(htmlElement('span',null,countLabel(results.length,ui.peopleForms)),htmlElement('span',null,ui.sortByName));container.append(toolbar);
     const catalogue=htmlElement('div','catalogue-list');container.append(catalogue);
-    for(const person of results){const row=htmlElement('button','catalogue-row');const name=htmlElement('span','catalogue-name');name.append(htmlElement('strong',null,fullName(person)));if(person.birth_surname)name.append(htmlElement('span',null,ui.birthSurname+': '+person.birth_surname));row.append(name,htmlElement('span',null,person.life),htmlElement('span',null,treeData.branches[person.family]||person.role),htmlElement('span',null,'›'));row.addEventListener('click',()=>showPerson(person.id));catalogue.append(row);}
+    const head=htmlElement('div','catalogue-head');for(const key of ['colName','colLife','colBranch','colSources'])head.append(htmlElement('span',null,ui[key]));head.append(htmlElement('span'));if(results.length)catalogue.append(head);
+    for(const person of results){const row=htmlElement('button','catalogue-row');row.setAttribute('aria-current',String(selectedId===person.id));const name=htmlElement('span','catalogue-name');name.append(htmlElement('strong',null,fullName(person)));if(person.birth_surname)name.append(htmlElement('span',null,ui.birthSurname+': '+person.birth_surname));row.append(name,htmlElement('span','mono',person.life),htmlElement('span',null,treeData.branches[person.family]||person.role),htmlElement('span',person.sources.length?'strong':null,person.sources.length?countLabel(person.sources.length,ui.sourceForms):ui.noSources),htmlElement('span','row-arrow','›'));row.addEventListener('click',()=>showPerson(person.id));catalogue.append(row);}
     if(!results.length)container.append(htmlElement('p','empty-results',ui.noResults));
   }
   if(activeSection==='archive'){
@@ -531,9 +688,23 @@ function renderSection() {
     if(!recordsList.length)container.append(htmlElement('p','empty-results',ui.noSourcesFound));
   }
   if(activeSection==='time'){
-    const events=list.filter((p)=>matchesPerson(p,query)).flatMap(personEvents).sort((a,b)=>a.year-b.year||a.date.localeCompare(b.date,'ru'));
-    for(const event of events)container.append(eventRow(event));
-    if(!events.length)container.append(htmlElement('p','empty-results',ui.noEventsFound));
+    const rows=list.filter((p)=>matchesPerson(p,query)&&Number.isFinite(p.birth_year)).sort((a,b)=>a.birth_year-b.birth_year||fullName(a).localeCompare(fullName(b),'ru'));
+    if(!rows.length)container.append(htmlElement('p','empty-results',ui.noEventsFound));
+    else{
+      const start=Math.floor(Math.min(...rows.map((p)=>p.birth_year))/20)*20,end=Math.max(start+20,Math.ceil(Math.max(...rows.map((p)=>p.death_year||p.birth_year))/20)*20);
+      const share=(years)=>(years/(end-start)*100).toFixed(3)+'%';
+      const chart=htmlElement('div','timeline');chart.style.setProperty('--steps',(end-start)/20);
+      const axis=htmlElement('div','timeline-row timeline-axis'),scaleRow=htmlElement('span','timeline-track');
+      for(let year=start;year<=end;year+=20){const tick=htmlElement('span','tick',String(year));tick.style.left=share(year-start);scaleRow.append(tick);}
+      axis.append(htmlElement('span','kicker',`${rows.length} / ${countLabel(list.length,ui.peopleForms)}`),htmlElement('span'),scaleRow);chart.append(axis);
+      for(const person of rows){
+        const row=htmlElement('button','timeline-row');row.type='button';row.setAttribute('aria-current',String(selectedId===person.id));
+        const track=htmlElement('span','timeline-track'),bar=htmlElement('span','life-bar'+(person.death_year?'':' open'));
+        bar.style.left=share(person.birth_year-start);bar.style.width=person.death_year?share(person.death_year-person.birth_year):'0px';track.append(bar);
+        row.append(htmlElement('strong',null,fullName(person)),htmlElement('span','mono',person.life),track);row.addEventListener('click',()=>showPerson(person.id));chart.append(row);
+      }
+      container.append(chart);
+    }
   }
   if(activeSection==='places'){
     const empty=htmlElement('div','empty-section');empty.append(htmlElement('h2',null,ui.noPlaces),htmlElement('p',null,ui.noPlacesDescription));const button=htmlElement('button','primary-button',ui.openPeople);button.addEventListener('click',()=>setSection('people'));empty.append(button);container.append(empty);
@@ -560,7 +731,7 @@ function showPath() {
   const content=$('detail-content');content.replaceChildren();$('panel-kicker').textContent=ui.kinshipPath;
   const title=htmlElement('h2',null,ui.kinshipPath);title.id='detail-title';content.append(title,htmlElement('p',null,currentPath?ui.pathExplanation:ui.noPath));
   if(currentPath){
-    for(let i=0;i<currentPath.people.length;i++){const id=currentPath.people[i],edge=treeData.relationships.find((e)=>e.id===currentPath.edges[i-1]);content.append(relativeButton(people.get(id),edge?relationshipLabel(edge,currentPath.people[i-1])+'; '+ui[edge.status]:ui.pathFrom,edge?.status||'family'));}
+    for(let i=0;i<currentPath.people.length;i++){const id=currentPath.people[i],edge=treeData.relationships.find((e)=>e.id===currentPath.edges[i-1]);content.append(relativeButton(people.get(id),edge?relationshipLabel(edge,currentPath.people[i-1]):ui.pathFrom,edge));}
     activeView='path';viewFocusId=from;activeBranch='all';$('branch').value='all';applyView();
   }
   if(!currentPath){activeView='all';applyView();}
@@ -576,6 +747,11 @@ function initializeControls() {
   $('branch').addEventListener('change',()=>{activeBranch=$('branch').value;applyView();if(activeSection==='tree')fitPeople([...visibleIds].map((id)=>people.get(id)));else renderSection();});
   document.querySelectorAll('[data-view]').forEach((button)=>button.addEventListener('click',()=>{if(button.dataset.view==='path'){$('path-from').value=rootId;$('path-to').value=selectedId||rootId;$('path-dialog').showModal();return;}activeView=button.dataset.view;viewFocusId=selectedId||rootId;applyView();fitPeople([...visibleIds].map((id)=>people.get(id)));}));
   $('show-hypotheses').addEventListener('change',applyView);
+  $('fan-path').addEventListener('click',()=>document.querySelector('[data-view="path"]').click());
+  $('fan-help').addEventListener('click',()=>$('help-dialog').showModal());
+  $('fan-open').addEventListener('click',()=>showPerson(fanSelectedId));
+  $('fan-root-name').addEventListener('click',()=>showPerson(rootId));
+  $('fan-choose').addEventListener('click',()=>{togglePeople(true);$('search').focus();});
   $('zoom-in').addEventListener('click',()=>setScale(scale*1.25));$('zoom-out').addEventListener('click',()=>setScale(scale/1.25));
   $('fit').addEventListener('click',()=>fitPeople([...visibleIds].map((id)=>people.get(id))));
   for(const id of ['center-me','root-person'])$(id).addEventListener('click',()=>showPerson(rootId));
@@ -604,6 +780,8 @@ function initializeControls() {
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(compact!==(window.innerWidth<=980)){compact=window.innerWidth<=980;togglePeople(!compact&&!selectedId);}if(activeSection==='tree'&&!viewport.hidden){const focus=selectedId||viewFocusId;if(visibleIds.has(focus))centerPerson(people.get(focus));else fitPeople([...visibleIds].map((id)=>people.get(id)));}},100);});
 }
 
-initializeCopy();renderGraph();renderPeople();initializeControls();applyView();togglePeople(window.innerWidth>980);document.body.classList.add('js');
+initializeCopy();renderGraph();renderPeople();initializeControls();
+if(parentsOf(rootId).length)activeView='fan';
+applyView();togglePeople(false);document.body.classList.add('js');
 document.fonts.ready.then(()=>{renderGraph();applyView();if(selectedId)highlight(selectedId);});
 requestAnimationFrame(()=>{fitPeople(treeData.people);if(scale<.55)centerPerson(people.get(rootId));});

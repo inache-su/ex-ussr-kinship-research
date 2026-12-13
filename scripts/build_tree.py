@@ -22,7 +22,9 @@ PARENT = "parent-of"
 SAME_ROW = {"spouse-of", "sibling-of"}
 # Старые дела до словаря relationship_type (SKILL.md, шаг 2).
 LEGACY = {"mother": PARENT, "father": PARENT, "possible-father": PARENT,
-          "spouse": "spouse-of", "possible-siblings": "sibling-of"}
+          "spouse": "spouse-of", "possible-siblings": "sibling-of",
+          # Связь через поколение без промежуточного звена: степень известна, но рисовать её как родство нельзя.
+          "grandparent-of": "relative-of", "great-grandparent-of": "relative-of"}
 EVIDENCED = {"single-source", "corroborated", "strongly-corroborated"}
 LIVING = {"living", "probably-living"}
 esc = html.escape
@@ -214,27 +216,35 @@ def atlas(case_dir: Path, shared: bool) -> tuple[dict, dict[str, int]]:
     # The viewer expands these rows to make room for connectors.
     card_w, card_h, gap, step = 224, 128, 48, 240
     sections, branches = [], {}
-    x, bottom = 56, 0
+    # Группы идут полками: в деле с десятками мелких групп одна строка растягивалась на десятки тысяч пикселей.
+    shelf = 6000
+    x, top, bottom, right = 56, 100, 0, 56
     for number, group in enumerate(groups, start=1):
         key, label = f"c{number}", f"Связанная группа {number}"
         branches[key] = label
-        sections.append({"x": x, "y": 80, "text": label})
         rows = order_rows(group, gen, edges)
         width = max(map(len, rows)) * (card_w + gap) - gap
+        if x > 56 and x + width > max(shelf, right):
+            x, top = 56, bottom + 200
+        sections.append({"x": x, "y": top - 20, "text": label})
+        low = min(gen[pid] for pid in group)
         for row in rows:
             start = x + (width - len(row) * (card_w + gap) + gap) / 2
             for index, pid in enumerate(row):
-                people[pid].update(x=start + index * (card_w + gap), y=100 + gen[pid] * step, family=key)
+                people[pid].update(x=start + index * (card_w + gap), y=top + (gen[pid] - low) * step,
+                                   family=key, generation=gen[pid] + 1)
                 bottom = max(bottom, people[pid]["y"] + card_h)
+        right = max(right, x + width)
         x += width + 112
     if loose:
         y = bottom + 160 if groups else 100
+        columns = max(4, int((right - 56 + gap) // (card_w + gap)))
         branches["unlinked"] = "Записи без связей"
         sections.append({"x": 56, "y": y - 40, "text": branches["unlinked"]})
         for index, pid in enumerate(loose):
-            people[pid].update(x=56 + index % 4 * (card_w + gap), y=y + index // 4 * step, family="unlinked")
+            people[pid].update(x=56 + index % columns * (card_w + gap), y=y + index // columns * step, family="unlinked")
         bottom = max(p["y"] + card_h for p in people.values())
-    width = max(x, 112 + min(4, len(loose)) * (card_w + gap) - gap, 640)
+    width = max(right + 56, 112 + min(4, len(loose)) * (card_w + gap) - gap, 640)
     unions = []
     for edge in relationships:
         a, b = people[edge["from"]], people[edge["to"]]
@@ -253,8 +263,9 @@ def embedded(value) -> str:
     return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
-def build(case_dir: Path, shared: bool) -> tuple[str, dict[str, int]]:
+def build(case_dir: Path, shared: bool, title: str = "") -> tuple[str, dict[str, int]]:
     data, counts = atlas(case_dir, shared)
+    data["familyTitle"] = title
     copy = json.loads((ASSETS / "ui.json").read_text(encoding="utf-8"))
     copy["families"] = "Версия для обмена" if shared else f"Дело {case_dir.name} · рабочая версия"
     fallback = [f'<main class="no-js-fallback"><h1>{esc(copy["title"])}</h1><p>{esc(copy["noJs"])}</p>']
@@ -268,6 +279,9 @@ def build(case_dir: Path, shared: bool) -> tuple[str, dict[str, int]]:
         font = base64.b64encode((ASSETS / "fonts" / filename).read_bytes()).decode("ascii")
         font_css = font_css.replace(f"url({filename})", f"url(data:font/woff2;base64,{font})")
     css = (ASSETS / "style.css").read_text(encoding="utf-8").replace('@import url("fonts/fonts.css");', font_css)
+    for filename in dict.fromkeys(re.findall(r"url\(art/([\w.-]+)\)", css)):
+        image = base64.b64encode((ASSETS / "art" / filename).read_bytes()).decode("ascii")
+        css = css.replace(f"url(art/{filename})", f"url(data:image/webp;base64,{image})")
     script = (ASSETS / "app.js").read_text(encoding="utf-8")
     digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
     page = (ASSETS / "index.html").read_text(encoding="utf-8")
@@ -285,6 +299,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Строит интерактивную HTML-карту семьи из реестров дела.")
     parser.add_argument("--case-dir", required=True, help="Директория дела")
     parser.add_argument("--out", help="Файл страницы; по умолчанию tree.html (tree-shared.html с --shared) в деле")
+    parser.add_argument("--title", default="", help="Заголовок атласа, например «Никулины и Герасимовы»")
     parser.add_argument("--shared", action="store_true", help="Версия для обмена: живые люди — инициалы, без дат; свободные тексты скрыты")
     args = parser.parse_args()
     case_dir = Path(args.case_dir).expanduser().resolve()
@@ -296,7 +311,7 @@ def main() -> int:
         print("Ошибка: HTML не должен перезаписывать реестры дела", file=sys.stderr)
         return 2
     try:
-        page, counts = build(case_dir, args.shared)
+        page, counts = build(case_dir, args.shared, args.title)
         atomic_bytes(out, page.encode("utf-8"))
     except (ValueError, OSError) as exc:
         print(f"Ошибка: {exc}", file=sys.stderr)
