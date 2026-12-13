@@ -12,13 +12,16 @@ The skill uses English instructions to save tokens. **The agent replies and writ
 
 ## About this fork
 
-This repository, maintained by [inache-su](https://github.com/inache-su), is a fork of [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research). It changes the original skill in three ways:
+This repository, maintained by [inache-su](https://github.com/inache-su), is a fork of [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research). It keeps everything the original skill does, merges its releases and adds the following:
 
 - **Living relatives search.** The agent searches VK, Odnoklassniki, Facebook and memorial pages kept by descendants. It drafts first messages and sends them only on your instruction. The search runs by default; set `scope.modern_relatives_search: false` in the case intake to turn it off. See the [guidance](references/living-relatives-search.md).
 - **Research until you stop it.** The answer to your original question is an interim result. When one branch is exhausted, the agent moves on to earlier generations, ancestors' siblings and their descendants, spouses' lines and living relatives. It stops when you tell it to, at an environment limit, or when every remaining step waits for you or an outside reply.
 - **Case tooling from real use.** Each case gets a research-state plan, and `build_tree.py` renders the registers as an HTML family tree. The audit checks the search log, field values and relationships missing from the report, and a folder can be hashed into a `SHA256SUMS` manifest. When one target stops producing records, a per-target search budget turns it into an institutional request or moves research to the next branch.
+- **Hypotheses with limits.** A relationship hypothesis may reach only one link beyond confirmed people and must name competing explanations and the check that decides between them. The report lists hypotheses in a separate table.
+- **GEDCOM leads.** `analyze_gedcom.py` flags what to check in a supplied tree: weddings during fasts, an early first child, children with the same name, patronymics that do not match the father, and clusters of deaths.
+- **More sources.** warsearch.ru, Archium (ДАХмО), СВРТ 1914, polkrf.ru, POISK.RE, and sources for Krasnodar Krai, Moscow and France, plus field lessons from real cases.
 
-The fork's changes are listed under "Unreleased" in the [changelog](references/changelog.md). The skill checks this fork for updates, not the original repository.
+The full list is in [FORK_CHANGES.md](FORK_CHANGES.md); release-level details are under "Unreleased" in the [changelog](references/changelog.md). The skill checks this fork for updates, not the original repository.
 
 ---
 
