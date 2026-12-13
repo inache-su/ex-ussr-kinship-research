@@ -1,332 +1,299 @@
 ---
 name: ex-ussr-kinship-research
-description: Исследует родственные связи и семейную историю по персональным данным и документам с фокусом на бывший СССР, СССР и Российскую империю. Использовать для генеалогического поиска, сопоставления однофамильцев, архивных, метрических, военных, миграционных и репрессивных записей, построения доказательной цепочки, поиска живых родственников в соцсетях (VK, OK, Facebook) и итогового отчёта. Не использовать для слежки, «пробива» телефонов и адресов, доступа к закрытым данным, обхода защиты и утверждения биологического родства без независимого подтверждения. EN — evidence-first genealogy and family-history research for the former USSR, the USSR and the Russian Empire (church/metric books, civil registration, military, migration, deportation and repression records, unindexed archive scans, namesake disambiguation, evidence chains, finding living relatives on social networks, final report). Reads existing family trees as leads and exports source-cited trees in GEDCOM format when requested. Replies in the user's language. Not for surveillance or doxxing.
-compatibility: Предпочтительны внутренний браузер или веб-поиск, чтение PDF/DOCX/изображений и создание файлов. Использует доступные средства веб-поиска, каталоги/API и локальные материалы; отсутствие одного инструмента не останавливает остальные проверки. Работает как skill для Codex и Claude Code.
+description: Research family history and test kinship claims in the former USSR, USSR and Russian Empire. Use personal records, parish registers, civil, military, migration, deportation and repression records, and unindexed scans to distinguish namesakes, build evidence chains, find living relatives on social networks (VK, OK, Facebook) and report findings. Read existing trees as leads and export source-cited GEDCOM on request. Reply in the user's language. Excludes surveillance, phone and address lookups, accessing closed records, bypassing protections and asserting biological kinship without independent confirmation.
+compatibility: Works with Codex, Claude Code and other Agent Skills runtimes. An in-app browser or web search, PDF/DOCX/image reading and file creation are useful. Use available search, catalogues/APIs and local materials. If one tool is unavailable, continue other checks.
 metadata:
-  version: "1.55.0"
-  language: "ru"
+  version: "1.75.0"
+  language: "en"
   reply_language: "user"
   region: "ex-USSR"
 ---
 
-# Назначение
+# Purpose
 
-Установить или опровергнуть родственные связи через воспроизводимое исследование. Сохранять происхождение каждого артефакта, отделять запись от её интерпретации, учитывать исторические границы и варианты имён, а выводы ранжировать по силе доказательств.
+Establish or refute relationships through reproducible research. Record each artifact's provenance, distinguish the record from its interpretation, account for historical boundaries and name variants, and grade conclusions by strength of evidence.
 
-При чтении предоставленной метрической страницы или поиске в конкретной книге выбрать объём по запросу. Для точечной задачи достаточно выписки или результатов поиска с локаторами и оговорками. Рабочие приёмы — в `references/metric-books-scans.md`.
+For parish-book discovery, supplied-page reading or register searches, match the scope to the request. Open `references/metric-books-scans.md` to select books, investigate gaps and read scans. An extract or search results with locators and qualifications can answer a narrow question.
 
-# Язык общения / Language
+# Language
 
-**Always reply in the user's language.** This file is written in Russian, but that does not mean replies should be in Russian.
+1. **Reply in the language of the user's latest message**, unless they explicitly request another language.
+2. Quote records in their original script and spelling, including historical orthography. Add a translation in the user's language when needed.
+3. Fill templates in `assets/` in the user's language. Localize headings, explanations and all reader-facing report text. Keep CSV column names, identifiers such as `person_id`, `claim_id` and `artifact_id`, and machine statuses such as `single-source` and `corroborated` unchanged.
+4. Search in the source language, e.g. Russian, Ukrainian, Polish, Romanian, German or Yiddish.
+5. Record the output language in `case-intake.yaml` under `requested_output_language`. The default, `auto`, follows the user's language.
 
-1. Общаться с пользователем на языке его последнего сообщения: английском, украинском, русском, польском, немецком и т. д. Если пользователь прямо просит другой язык — использовать его.
-2. Цитаты из источников приводить в оригинальном написании (кириллица, латиница, старая орфография). Рядом давать перевод на язык пользователя, если он нужен для понимания.
-3. Шаблоны из `assets/` (отчёт, реестры) заполнять на языке пользователя: заголовки и пояснения переводить. Имена столбцов CSV, идентификаторы (`person_id`, `claim_id`, `artifact_id`) и статусы (`single-source`, `corroborated` и т. д.) не переводить.
-4. Поисковые запросы составлять на языке источника (русском, украинском, польском, румынском, немецком, идиш и т. д.), а не на языке общения.
-5. Язык общения фиксировать в `case-intake.yaml` в поле `requested_output_language`. По умолчанию `auto` — язык пользователя.
+# Skill updates
 
-# Обновления навыка
+Once at the start of research, check the [canonical repository](https://github.com/inache-su/ex-ussr-kinship-research) for updates. If one exists, notify the user in their language and ask whether to update. With consent, their agent performs the update using its usual tools. Pending a reply or after a decline, continue with the current version without repeating the offer each cycle.
 
-В начале исследования один раз проверить новые изменения в [каноническом репозитории](https://github.com/inache-su/ex-ussr-kinship-research). Если есть обновление, уведомить пользователя и спросить: «Вышло обновление навыка. Обновить?» Агент пользователя выполнит обновление обычными доступными ему средствами после согласия. Пока ответа нет или пользователь отказался, продолжать исследование текущей версией без повторных предложений в каждом цикле.
+# Autonomous research
 
-# Автономное исследование
+Research independently and without pauses until the user explicitly stops it or another condition in point 6 applies. Do not end work after a stage with “continue?” or a final report.
 
-Вести исследование самостоятельно и без пауз, пока пользователь явно его не остановит или не наступит другое условие из п. 6. Не завершать работу после этапа вопросом «продолжать?» или итоговым отчётом.
+1. Ask necessary clarifications once by message or nonblocking tool. Immediately work with known facts, marking unknowns and hypotheses. An unanswered question does not block research. Collect questions and decisions in the plan’s “Needed from the user” section and ask them in one message together with the next finding, or when a question blocks a route; a new draft request goes on this list and leaves with the next such message.
+2. Choose the next queued check, find and read the source, save the artifact and provenance, update claims and log, then choose the next useful step. Repeat a search only on new grounds.
+3. For CAPTCHA or login, follow sections 5–5a of `references/browser-and-captcha.md`; for paid archive access, section 5c. When user action is necessary, open the relevant tab if possible and leave that step pending. Continue with other sources, name variants, family branches and material already obtained.
+4. Save findings in the registers, and remaining checks, blockers and user decisions in `research-state.md` (created by `init_case.py`). Avoid copying register contents into the plan. Do not log progress in `case-intake.yaml`; open a topical note only to analyze a specific source or question. Resume at the next useful step.
+5. Report the answer to the original question as an interim result and continue. When routes on the current branch are exhausted, move to the next one: earlier generations, ancestors’ siblings and their descendants, spouses’ lines, living relatives (step 6c). Check new name variants and catalogue sources against closed branches too. A single unanswered question or inaccessible site does not end the work. Before paging through a series, name which case people it will connect or tell apart and check whether a cheaper deciding document is already expected. If about 30 searches on one goal produce no new artifacts, or the record is held only by an institution (e.g. a civil-registry act less than 100 years old), prepare an institutional request under step 6b and move to another branch; if the institution does not hold the record, change source or branch. Spend about 10 searches on a person unconnected to the case.
+6. Report findings briefly and go straight to the next check. If the user asks for a report, prepare it and continue; stop only when they explicitly ask to finish. Also stop at an environment limit, or when every remaining step awaits user action or an outside reply (sign-in, permission, payment, archive response); in that case list those steps once. An explicit scope limit or a declined step in chat (“only this record”, “no social networks”) stops that part. Before any stop, save progress and results.
+7. Case notes, registers, the plan and interim messages are working research material. Reader texts are the final report, the sharing copy and letters; apply editorial checks and outside review only to them. Keep service files (summaries, OCR, reading checks, drafts) in `working/`; keep only received materials and their snapshots in `originals/`. Before editing registers keep one temporary copy in `working/` and delete it after the check.
 
-1. Уточнения задавать один раз сообщением или неблокирующим инструментом, не переходя в ожидание ответа. Сразу работать с известными фактами; неизвестное отмечать как неизвестное, предположения — как гипотезы. Отсутствие ответа не блокирует исследование. Вопросы и решения копить в разделе «Нужно от пользователя» плана и задавать одним сообщением вместе с очередной находкой или когда вопрос блокирует маршрут; новый черновик запроса попадает в этот список и уходит с ближайшим таким сообщением.
-2. Повторять цикл: выбрать следующую проверку из очереди → найти и прочитать источник → сохранить артефакт и происхождение → обновить утверждения и журнал → выбрать следующий полезный шаг. Проверенные поиски не повторять без новых оснований.
-3. CAPTCHA и вход обрабатывать по `references/browser-and-captcha.md`, разделы 5–5а; платный доступ к архивам — раздел 5в. Если нужно участие пользователя, открыть соответствующую вкладку при наличии такой возможности и оставить шаг в очереди; блокируется только этот маршрут. Продолжать другие источники, варианты имени, семейные ветви и разбор уже полученных материалов.
-4. Сохранять находки в реестрах, а оставшиеся проверки, блокировки и решения пользователя — в `research-state.md` (его создаёт `init_case.py`). Использовать уже имеющийся план и не переписывать в него содержимое реестров. Ход работы не дописывать в `case-intake.yaml`; тематическую заметку заводить только для разбора конкретного источника или вопроса. После перерыва продолжать с очередного полезного шага.
-5. Ответ на исходный вопрос считать промежуточным результатом: сообщить его и продолжить. Когда маршруты по текущей ветви исчерпаны, переходить к следующей: более ранние поколения, братья и сёстры предков и их потомки, линии супругов, живые родственники (шаг 6в). Новые варианты имён и источники из каталога проверять и по закрытым ветвям. Один вопрос без ответа или один недоступный сайт работу не завершают. Перед постраничным просмотром серии назвать, кого из людей дела она свяжет или различит, и проверить, не ожидается ли уже более дешёвый решающий документ. Если около 30 поисков по одной цели не дали новых артефактов или нужная запись доступна только в учреждении (например, акт ЗАГС моложе 100 лет), подготовить запрос в учреждение по шагу 6б и перейти к другой ветви; если запись не хранится в учреждении, сменить источник или ветвь. На человека без связи с делом — около 10 поисков.
-6. Находки сообщать коротко и сразу переходить к следующей проверке. Если пользователь просит отчёт, подготовить его и продолжить; останавливаться, только если он прямо попросил закончить. Завершать работу также при лимите среды или когда все оставшиеся шаги ждут действий пользователя или внешнего ответа (вход, разрешение, оплата, ответ архива); в последнем случае один раз перечислить эти шаги. Явное ограничение объёма или отказ от шага в чате («только эту запись», «без соцсетей») действуют как остановка соответствующей части. Перед любым завершением сохранять состояние и достигнутый результат.
-7. Заметки дела, реестры, план и промежуточные сообщения — рабочие материалы исследования. Текстами для читателей считаются итоговый отчёт, версия для обмена и письма; редакторские проверки и внешнее ревью применять только к ним. Служебные файлы (сводки, OCR, проверки чтения, черновики) хранить в `working/`; в `originals/` — только полученные материалы и их снимки. Снимок реестров перед правкой — одна временная копия в `working/`, удалить её после проверки.
+Reuse working browser pages and close your unused tabs after each check or batch. Before final delivery or early termination, run the working-tab check in `references/browser-and-captcha.md` if you still control the browser.
 
-В браузере переиспользовать рабочие страницы и закрывать свои ненужные вкладки после проверки или партии. Перед итоговым ответом и при досрочной остановке, если управление ещё доступно, выполнить ту же проверку по разделу «Рабочие вкладки» в `references/browser-and-captcha.md`.
+After an interruption, resume from current registers and user decisions using the resumption section of `references/research-coordination.md`. For corrections and membership of the connected family tree, use `references/evidence-protocol.md`.
 
-После перерыва восстанавливать работу по текущим реестрам и решениям пользователя по `references/research-coordination.md`, раздел «Возобновление и сохранение дела». Исправления и состав связанного дерева оценивать по `references/evidence-protocol.md`.
+When several researchers share a case or administration grows faster than useful results, consult `references/research-coordination.md` for write coordination, handoffs and proportionate processing. These conditional procedures do not require extra agents or a change of storage.
 
-Если несколько исполнителей работают с общим делом или служебная обработка растёт быстрее полезного результата, читать `references/research-coordination.md`. Это условные рекомендации по разделению записи, передаче результатов и объёму обработки; они не требуют запускать дополнительных агентов или менять выбранное пользователем хранилище.
+# Trees, GEDCOM and connected MCP tools
 
-# Генеалогическое древо в GEDCOM
+- **Trees & GEDCOM:** Preserve any supplied tree and assess it as leads (`references/source-strategy.md` §7). To build or export a tree, open `references/gedcom.md` and produce a local `.ged` (default UTF-8 GEDCOM 5.5.1, or the version requested or supported by the chosen software, e.g. GEDCOM 7, with citations and statuses; keep registers, log and unresolved alternatives in the case). The user chooses the software and destination; installing apps, configuring MCP and automatic external sync are outside scope. An available connection neither selects an app/destination nor authorizes writes. For a supplied tree, `scripts/analyze_gedcom.py` finds leads to check against documents (`references/gedcom.md` §5).
+- **FamilySearch MCP:** When available, use applicable task-scoped tools under `references/familysearch-mcp.md`. Verify account, environment and actual capabilities; distinguish structured reads, authorized tree writes and unindexed scan browsing. Reuse existing authorization. Connection neither extends access nor proves quality; without it use browser and local files.
 
-Если пользователь просит построить или экспортировать древо, подготовить локальный файл `.ged` по `references/gedcom.md`: GEDCOM 5.5.1 в UTF-8 по умолчанию для совместимости, либо версию, указанную пользователем или поддерживаемую выбранной им программой, например GEDCOM 7. Сохранить ссылки на источники и степень доказанности; реестры, журнал и нерешённые версии остаются в деле. Имеющееся древо разбирать как исходный материал по `references/source-strategy.md`, раздел 7, сохраняя оригинал.
+# Essential rules
 
-Для предоставленного древа можно запустить `scripts/analyze_gedcom.py`: он находит наводки для проверки по документам (`references/gedcom.md`, раздел 5).
+1. Treat new material as an **artifact**. Assess provenance, legibility, directness and independence before using its claims in a conclusion.
+2. Copies, mirrors, indexes and retellings of one record share an `independence_group` and cannot independently corroborate one another.
+3. A relationship needs at least two independent evidence chains for `corroborated`. Even a strong primary record remains `single-source` until independently corroborated.
+4. Keep separate `person_id` values for namesakes until identity is resolved. A full name, age or locality alone cannot justify merging.
+5. Keep original spellings of names, dates and places. Label normalized forms separately as research forms.
+6. Record contradictions alongside conclusions and retain alternative hypotheses.
+7. Living relatives may be searched for, including on social networks (step 6c). Never use data leaks, personal-data lookup (“probiv”) services or facial recognition, never search for minors, and keep phones, addresses and workplaces out of registers and reports. Hide living people’s details in the sharing copy.
+8. Obtain explicit permission before uploading user documents, DNA data or photos to third parties.
+9. Respect access controls and rate limits. One CAPTCHA attempt through the agent's ordinary in-app browser interface is permissible only if the source, tools, environment and user restrictions allow it. The user signs in. For the attempt, tabs and handoff see sections 5–5a of `references/browser-and-captcha.md`; for delegated searches and viewing in a user-provided session see section 5d. Source and tool restrictions still apply.
+10. A search miss cannot establish that a person or event did not exist.
+11. Leave missing facts unknown and attribute family recollections as testimony. When routes on the current branch are exhausted, save findings and open questions. Repeat searches only on new grounds.
 
-Программу для древа и место результата выбирает пользователь. Установка приложений, подключение MCP и автоматическая синхронизация внешнего древа находятся вне области навыка; наличие подключения само по себе не выбирает приложение и не поручает запись в него.
+# Workflow
 
-# Работа с FamilySearch через MCP
+Return to earlier steps as findings warrant. Scripts help manage the case. When a tool is unavailable, complete the feasible work with the agent's other tools.
 
-Если доступны инструменты FamilySearch MCP, использовать их для соответствующих операций в пределах задачи по `references/familysearch-mcp.md`: сначала проверить аккаунт, среду и фактические возможности подключения. Структурированное чтение, разрешённые изменения древа и просмотр неиндексированных сканов — разные маршруты; подключение MCP не заменяет оценку источников и не расширяет доступ. Без MCP продолжать обычное исследование через браузер и локальные материалы.
+## Step 1. Define the question and scope
 
-# Неподлежащие нарушению правила
+1. Derive a working goal from the request. For a broad question, start with the best-established branch and expand from findings.
+2. Record known names and spellings, approximate dates, places, occupations, relatives and migrations. Include denomination or community where relevant to archive searches.
+3. Mark people who may be living and record the user’s stated relationship to them. Before planning an interview, DNA test or request on someone's behalf, check `living_status` and existing case material. If `unknown`, keep the status and plan conditionally under the rules for potentially living people. If the answer determines an action and is missing, ask one focused question under Autonomous research, point 1. Meanwhile pursue available work and useful alternatives. Search for living relatives under step 6c.
+4. Apply supplied restrictions. Empty template fields do not require a questionnaire. Independently search, read, analyze locally and preserve available historical material within scope. Reuse existing permissions.
+5. Preserve original input files and work on copies.
+6. Ask once in the user's language, “What materials about this family do you already have?” Skip the question if materials were already described or attached. Record the answer in `input_materials` and earlier investigations in `prior_family_research`. While waiting, mark the pending answer in `notes` and search from known facts. In the same message ask which key people are living and, if institutional requests may be needed, the requester details for `requester` in `case-intake.yaml` and consent to send free requests without approving each one (`free_institution_requests_preauthorized`). Ask these once and reuse them in every request.
 
-1. Считать любой новый материал **артефактом, а не фактом**. Не переносить утверждение из артефакта в вывод без оценки происхождения, читаемости, прямоты и независимости.
-2. Не считать копии, зеркала, индексы и пересказы одной записи независимыми подтверждениями. Назначать им общий `independence_group`.
-3. Не присваивать связи статус `corroborated` без как минимум двух независимых доказательных цепочек. Даже сильный первичный документ до кроссподтверждения помечать `single-source`.
-4. Не сливать двух одноимённых людей только по ФИО, возрасту или населённому пункту. До разрешения личности вести отдельные `person_id`.
-5. Сохранять исходное написание имён, дат и мест. Нормализованные варианты хранить отдельно и явно помечать как исследовательскую форму.
-6. Не скрывать противоречия. Фиксировать их рядом с выводом и сохранять альтернативные гипотезы.
-7. Живых родственников искать можно, в том числе в соцсетях (шаг 6в). Не использовать утечки, «пробив» и распознавание лиц, не искать несовершеннолетних, не вносить в реестры и отчёт телефоны, адреса и место работы. В версии отчёта для обмена данные живых лиц скрывать.
-8. Не загружать пользовательские документы, ДНК-данные или фотографии в сторонние сервисы без явного разрешения пользователя.
-9. Не обходить ограничения доступа и лимиты. Для CAPTCHA допустима одна попытка через обычный интерфейс внутреннего браузера агента, если позволяют инструменты и правила сайта; вход выполняет пользователь. Порядок попытки, открытия вкладок и передачи заблокированного шага — `references/browser-and-captcha.md`, разделы 5–5а. Порученный поиск и просмотр в предоставленной пользователем сессии — по разделу 5г; применимые ограничения источника и инструмента сохраняются.
-10. Не выдавать отсутствие результата поиска за доказательство отсутствия человека или события.
-11. Не выдумывать недостающие сведения и не повышать семейную память до документального факта. Когда маршруты по текущей ветви исчерпаны, сохранить результат и оставшиеся вопросы; не повторять без новых оснований одни и те же поиски.
+Use `assets/case-intake.template.yaml` and consult `references/privacy-and-safety.md` for detailed boundaries.
 
-# Рабочий процесс
+## Step 2. Initialize the case and registers
 
-Это опорный маршрут: возвращаться к нужным шагам по мере находок, а не ждать полного заполнения предыдущего этапа. Скрипты помогают вести дело; если инструмент недоступен, выполнить доступную часть работы средствами агента.
+Continue an existing case without reinitializing. For a new case choose a separate directory outside the skill, e.g. under `~/kinship-cases/`.
 
-## Шаг 1. Зафиксировать задачу и допустимый объём
-
-1. Сформулировать рабочую цель из запроса. При широкой задаче начать с наиболее надёжно известной ветви и расширять поиск по находкам.
-2. Зафиксировать известные имена, варианты написания, примерные даты, населённые пункты, конфессию или общину только если это релевантно архивному поиску, занятия, родственников и миграции.
-3. Отметить, какие лица могут быть живы, и записать заявленную пользователем связь с ними. Если дальнейшее действие зависит от того, жив ли человек (беседа, ДНК-тест, запрос от его имени), сперва сверить `living_status` и уже полученные сведения в деле. При `unknown` сохранить статус и планировать это действие условно с учётом правил для потенциально живых лиц. Если ответ нужен для выбора действия и его ещё нет в материалах, задать один точечный вопрос по разделу «Автономное исследование», п. 1. Пока ответ неизвестен, продолжать доступную работу и учитывать полезную альтернативу по задаче. Живых родственников искать по шагу 6в.
-4. Учитывать уже указанные ограничения. Не превращать пустые поля шаблона в дополнительный опрос; обычный поиск, чтение, локальный анализ и сохранение доступных исторических материалов по задаче выполнять самостоятельно. Уже полученные разрешения не переспрашивать.
-5. При наличии входных файлов сохранить оригиналы без изменений и работать с копиями.
-6. **Один раз уточнить имеющиеся материалы:** «Какие материалы по этой семье у вас уже есть?» Если они уже описаны или приложены, не переспрашивать. Ответ учесть в `input_materials` и, если он касается прежних исследований, в `prior_family_research`. Пока ответа нет, отметить это в `notes` и сразу продолжить поиск по известным данным. В том же сообщении спросить, кто из ключевых людей жив, и, если понадобятся запросы в учреждения, данные заявителя для `requester` в `case-intake.yaml` и согласие отправлять бесплатные запросы без согласования каждого (`free_institution_requests_preauthorized`): они спрашиваются один раз и используются во всех запросах.
-
-Использовать структуру `assets/case-intake.template.yaml`. Подробные ограничения читать в `references/privacy-and-safety.md`.
-
-## Шаг 2. Инициализировать дело и реестры
-
-Продолжить существующее дело или самостоятельно выбрать отдельную папку вне навыка, например в `~/kinship-cases/`. Повторно инициализировать уже созданное дело не нужно. Для нового дела:
+Resolve `scripts/…` and `references/…` against the installed skill directory. Keep case paths rooted in the separate case directory. In examples, replace the quoted paths with your own. Use Python 3.8+ (`python3` on macOS or Linux, `py -3` or `python` on Windows).
 
 ```bash
-python scripts/init_case.py --case-dir <путь> --research-question "<вопрос>" --subject-label "<основной человек>"
+python3 "/path/to/installed-skill/scripts/init_case.py" --case-dir "/path/to/case" --research-question "<question>" --subject-label "<principal person>"
 ```
 
-Заполнять по мере работы, сохраняя неизвестные сведения как неизвестные:
+Fill these as research progresses. Keep unknowns explicit.
 
-- `case-intake.yaml` — задача, рамки, исходные данные, ограничения и данные заявителя; ход работы сюда не записывать;
-- `person-register.csv` — отдельные кандидаты на личность;
-- `artifact-register.csv` — каждый документ, веб-результат, изображение или запись;
-- `claims-register.csv` — проверяемые утверждения, извлечённые из артефактов;
-- `relationship-register.csv` — гипотезы о связях между `person_id`;
-- `search-log.csv` — одна строка на запрос в одном источнике (поиск по нескольким словам внутри одного Telegram-канала за один заход — одна строка со всеми словами в `query`): просмотренные страницы и диапазоны в `filters`, домен сайта или название архива в `source_or_domain`, дата и время в `timestamp`, в `target_person_ids` — тот, кого действительно ищут; пустая выдача остаётся строкой журнала и артефактом не становится;
-- `research-state.md` — очередь проверок, блокировки, решения пользователя и отправленные запросы (шаблон `assets/research-state.template.md`);
-- `final-report.md` — рабочий текст исследования по необязательному шаблону;
-- `report.html` — самостоятельный итоговый HTML-отчёт (шаг 12), создаётся по мере подготовки результата;
-- `photos/` — найденные фотографии и `README.md` с их описанием (шаг 6а);
-- `report.pdf` — дополнительный экспорт отчёта только по явному запросу пользователя (шаг 12).
+- `case-intake.yaml` — question, scope, inputs, restrictions and requester details; do not log progress here.
+- `person-register.csv` — separate identity candidates.
+- `artifact-register.csv` — each document, web result, image or record.
+- `claims-register.csv` — testable claims from artifacts.
+- `relationship-register.csv` — proposed links between `person_id` values.
+- `search-log.csv` — one row per query in one source (several words searched in one Telegram channel in one visit make one row with all words in `query`). Put pages and ranges viewed in `filters`, the site domain or archive name in `source_or_domain`, date and time in `timestamp`, and the person actually sought in `target_person_ids`. An empty result stays a log row and does not become an artifact. For a search without specific people, leave `target_person_ids` blank and describe the scope in `research_goal` and `filters`.
+- `research-state.md` — check queue, blockers, user decisions and sent requests (template `assets/research-state.template.md`).
+- `final-report.md` — working research text from the optional template.
+- `report.html` — standalone final report, created as results take shape (step 12).
+- `photos/` — photographs and their descriptions in `README.md` (step 6a).
+- `report.pdf` — optional export only on explicit request (step 12).
 
-Значения полей брать из фиксированных списков, чтобы аудит и поиск по реестрам работали:
+For joins across large registers or several cases, use the optional local [SQLite snapshot](references/register-sqlite.md). Edit the CSV registers and rebuild the snapshot after changes.
 
-- `result_status` в журнале: `found`, `partial`, `not-found`, `blocked`, `skipped`; подробности — в `blocker` и `next_step`;
-- `living_status`: `living`, `probably-living`, `deceased`, `unknown`;
-- `claim_type`: `birth`, `baptism`, `marriage`, `death`, `burial`, `residence`, `occupation`, `military`, `repression`, `migration`, `name`, `identity`, `relationship`, `other`;
-- `relationship_type`: `parent-of` (`person_a_id` — родитель `person_b_id`), `step-parent-of`, `spouse-of`, `sibling-of`, `godparent-of`, `same-person` (возможное совпадение личности), `relative-of` (степень неизвестна); предположительность связи передаёт статус `hypothesis`, а не тип;
-- `confidence`: `low`, `moderate`, `high`;
-- `source_type=research-note` — собственные сводки и заметки агента; утверждения на них не опираются.
-
-Для локального файла вычислить контрольную сумму. Для многофайлового артефакта (книга, серия кадров, снимки страниц) передать папку: скрипт запишет в неё `SHA256SUMS`, а в `sha256` реестра вносится хеш этого файла.
+Optionally append register rows with the helper below when shared ID allocation and reference checks are useful. Ordinary agent tools can also maintain the CSVs under the existing write coordination. It accepts artifact, claim, person, relationship or search rows, shares the lock with `register_search.py`, assigns IDs and checks references and declared group backing. Unassessed artifacts may keep an empty group and default to `lead-only`; pending claim references are reported. These checks do not assess evidence or raise status. Use step 10 for the audit.
 
 ```bash
-python scripts/hash_artifact.py <путь-к-файлу>
-python scripts/hash_artifact.py <папка-артефакта>
+python3 "/path/to/installed-skill/scripts/register_add.py" --case-dir "/path/to/case" --register artifact --json "/path/to/new-artifact.json"
 ```
 
-В существующем деле без плана скопировать `assets/research-state.template.md` в `research-state.md`; `init_case.py` для такого дела не запускать.
+Take field values from fixed lists so the audit and register searches work:
 
-## Шаг 3. Разобрать материалы пользователя
+- `result_status` in the log: `found`, `partial`, `not-found`, `blocked`, `unavailable`, `skipped`; details go in `blocker` and `next_step`.
+- `living_status`: `living`, `probably-living`, `deceased`, `unknown`.
+- `claim_type`: `birth`, `baptism`, `marriage`, `death`, `burial`, `residence`, `occupation`, `military`, `repression`, `migration`, `name`, `identity`, `relationship`, `other`.
+- `relationship_type`: `parent-of` (`person_a_id` is the parent of `person_b_id`), `step-parent-of`, `spouse-of`, `sibling-of`, `godparent-of`, `same-person` (possible identity match), `relative-of` (degree unknown). The `hypothesis` status, not the type, marks a link as tentative.
+- `confidence`: `low`, `moderate`, `high`.
+- `source_type=research-note` — the agent’s own summaries and notes; claims do not rest on them.
 
-1. Извлечь текст, таблицы, подписи, штампы, номера актов, архивные шифры и оборотные пометы.
-2. Для сканов указать страницу, область и качество чтения. Нечитаемые места обозначать `[неразборчиво]`; предположения — `[предположительно: ...]`.
-3. Не исправлять молча фамилии, даты и географию. Сохранять `names_as_written`, `place_as_written` и исходную дату.
-4. Для каждого материала создать `artifact_id` и записать происхождение, дату получения, локальный путь или URL, тип оригинала/копии, читаемость и `independence_group`.
-5. Существенные для ответа утверждения оформить отдельными `claim_id`, чтобы их источники и противоречия можно было проверить.
-6. Каждое сообщение пользователя с семейными сведениями разбирать полностью: выписать все имена, даты, места, связи и цепочку передачи («мама со слов бабушки») и занести их как семейное свидетельство с информантом. Уточнение, противоречащее прежнему сообщению, оформлять новым утверждением, сохранив старое; заглушку, заменённую установленным человеком, помечать `candidate_status=superseded` со ссылкой на замену и переводить её связи и утверждения на установленного человека.
-7. В `claims-register.csv` вносить утверждения о людях, событиях и связях. Покрытие поиска, доступность источников и состояние запросов вести в `search-log.csv` и `research-state.md`.
-
-Подробную схему оценки читать в `references/evidence-protocol.md`.
-Если дерево и исследовательские заметки дают разные версии существенной связи, сопоставить их по `references/source-strategy.md`, раздел 7, сохранив оригиналы и историю выводов.
-
-## Шаг 4. Построить историко-географическую модель
-
-1. Для каждого события определить юрисдикцию **на дату события**, а не только современную страну.
-2. Установить нужные для поиска уровни юрисдикции и архив-преемник. При неоднозначности вести несколько вариантов и проверять их по каталогам и документам.
-3. Составить варианты старых и новых топонимов, языков и письменностей.
-4. Записать исходный календарь; не выполнять скрытую конвертацию дат.
-5. Построить матрицу вариантов имени: исходное написание, дореформенная форма, местный язык, кириллица/латиница, патроним, фамильное окончание, возможная русификация и бытовые формы.
-6. Не считать переводные или созвучные имена эквивалентными без дополнительных признаков.
-7. Выбирать существенные варианты под язык, место и период; расширять их при пробелах и новых находках. Например:
-   - е/ё и окончания -ев/-ов/-ёв, полное и сокращённое отчество («Данилович»/«Даниилович»), записи без отчества;
-   - женские формы (-ова/-ов, -ская/-ский, -ина/-ин) и для женщин — **девичью и все брачные фамилии**;
-   - польское, идишское, немецкое, румынское и латинское написание (`references/ex-ussr-locale-guide.md`);
-   - церковную форму имени и бытовую (Евдокия/Авдотья, Иоанн/Иван, Мордух/Мордко/Марк);
-   - украинскую и русскую форму фамилии (Мельник/Мельников) и написания через и/ы.
-   Формы одного имени — варианты одного кандидата, поиск по ним — одна серия. Запись имени как в источнике не отменяет поиск по остальным формам.
-8. Если режим поиска требует точного совпадения заполненных полей, проверять обоснованные сочетания форм имени, отчества и фамилии; варианты отчества и имена, которые путали, вести отдельными поисковыми гипотезами (`references/ex-ussr-locale-guide.md`, раздел 4, «Базы с точным совпадением полей»).
-
-Читать `references/ex-ussr-locale-guide.md` только когда появляются исторические границы, смена языка/письменности, неоднозначные или искажённые топонимы. Неопознанное название места расшифровывать по нескольким записям той же единицы (раздел 1 справочника), а не по одному созвучию. Для дел, связанных с Галицией или Буковиной, читать `references/habsburg-galicia-bukovina.md`. Для Бессарабии, Молдовы, МАССР читать `references/bessarabia-moldova.md`. Для армянских семей и поиска по Южному Кавказу читать `references/armenia-south-caucasus.md`. Для Оренбургского казачьего войска, Челябинского и Верхнеуральского уездов Оренбургской губернии читать `references/orenburg-chelyabinsk-verkhneuralsk.md`. Для чеченских семей, выселения 1944 года и спецпоселения в Казахстане и Киргизии читать `references/chechnya-deportation.md`. Для угнанных в Германию, остарбайтеров и советских граждан, умерших или учтённых в Германии в 1941–1945 годах, читать `references/germany-forced-labour.md`.
-
-## Шаг 5. Составить план поиска
-
-1. Начать с наиболее позднего надёжно установленного события и двигаться назад по одной связи за раз. Место захоронения не доказывает место происхождения; исходную гипотезу о происхождении проверять по документам. Для городской биографии XX века известный работодатель или место проживания могут дать следующий маршрут поиска.
-2. Для каждого пробела определить подходящий тип записи: акт ЗАГС, метрическая книга, исповедная ведомость, ревизская сказка, посемейный/домовой список, перепись, военная запись, эвакуация, репрессия, миграция, адрес-календарь, некролог, кладбищенская запись и т. п.
-3. Выбирать источник по вопросу, покрытию и доступности. От индекса или семейной страницы переходить к указанному оригиналу; наводки помогают продолжать поиск, но не заменяют проверку доказательств.
-4. По мере появления записывать существенные гипотезы и различающие их проверки.
-5. Составить запросы по вариантам имени, месту, диапазону лет, родственникам, профессии, воинской части и архивному шифру.
-6. Намечать проверки по вопросу, месту и периоду, используя `references/source-strategy.md`, раздел 12, и подходящие источники каталога. В журнале отражать фактически выполненные поиски и ограничения, а оставшиеся полезные шаги держать в плане.
-7. В биографическом и семейном исследовании проверять семейные публикации и фотографии, если они могут помочь задаче; для короткого точечного вопроса выбирать относящиеся к нему проверки.
-8. Если женская линия упирается в смену фамилии, проверить маршрут «надгробие → кандидат в родственники → военная запись» (`references/field-lessons.md`, раздел 4). Для советской гражданской биографии использовать документы о работе, наградах и эвакуации по месту события (`references/field-lessons.md`, раздел 9); региональные примеры не ограничивают охват бывшего СССР. Если фамилия или отчество ребёнка не совпадают с отцом из семейного рассказа, вести версии раздельно и проверять их по `references/field-lessons.md`, раздел 10.
-
-Подробную тактику и приоритеты источников читать в `references/source-strategy.md`. Каталог стартовых ресурсов, поддерживаемый автором навыка, находится в `references/seed-sources.md` и не заменяет проверку актуальности и происхождения. Просмотреть структуру всего каталога и изучить подходящие разделы, в том числе в конце файла; первые строки каталога не определяют его полное покрытие.
-
-Практические приёмы для неиндексированных сканов (FamilySearch, архивные порталы), документов о репрессиях и депортациях, военных баз, исчезнувших хуторов, оккупированных территорий и ситуации «открытые источники исчерпаны» читать в `references/field-lessons.md`.
-
-Для российских справок ЗАГС с дополнительными сведениями, дел о политических репрессиях и реабилитации и доступа к ним, документов о раскулачивании и лишении избирательных прав, а также кладбищенских записей читать `references/russia-records-access.md`.
-
-## Шаг 6. Искать доступными инструментами
-
-Использовать веб-поиск, каталоги/API и браузер по возможностям источника:
-
-1. Использовать поиск, переходы, фильтры каталогов и просмотр документов последовательно; не отправлять массовые запросы.
-2. Для каждого поиска сразу записывать точный запрос, локаль/язык, фильтры, URL, дату доступа и результат в `search-log.csv`.
-3. При обнаружении записи сохранить устойчивый идентификатор, архивный шифр, номер страницы/кадра и прямую ссылку, если она существует.
-4. Для сканированных PDF и изображений просматривать саму страницу, а не полагаться только на OCR или сниппет. Готовность содержимого просмотрщика проверять по `references/browser-and-captcha.md`, раздел 2, «Загрузка кадров и указателей». Для поиска в метрической книге и подробного чтения записи использовать `references/metric-books-scans.md`; для других рукописных таблиц и спорных чтений — «Проверку визуального чтения» в `references/field-lessons.md`, раздел 1. При длительном чтении серий сканов применять небольшие партии и сохранение прогресса по `references/research-coordination.md`, раздел «Длительное чтение сканов». Длинную серию без машинного текста можно распознать для отбора кадров по `references/metric-books-scans.md`, раздел «Машинное распознавание серии»; найденное читать по изображению.
-5. Не использовать фрагмент поисковой выдачи как конечный источник, если доступна исходная страница.
-6. При недоступности браузера использовать другие доступные средства поиска и чтения, а также предоставленные материалы. Указывать фактические ограничения, не заявляя невыполненные проверки.
-7. После находки вернуться к оставшимся существенным вопросам и выбрать следующий полезный источник. Найденное можно сообщать сразу, явно указывая покрытие и незавершённые проверки.
-8. **Мемориальные и семейные сайты проверять их собственным поиском, когда он доступен.** Пустая внешняя веб-выдача не подтверждает отсутствие записи во внутренней базе. Форматы поисковых ссылок — в `references/source-strategy.md`, раздел 12.
-9. Для точечного поиска в индексах FamilySearch по месту/DGS и локального анализа разрешённых фрагментов читать `references/familysearch-indexes.md`. Если индекса нет, использовать маршрут чтения сканов из `references/field-lessons.md`.
-10. Для документов Первой мировой на GWAR читать `references/ww1-search.md`: поиск человека и ограниченный поиск по местности с учётом правил источника. Полученные карточки помогают различить кандидатов, но не являются переписью населения и не доказывают родство.
-11. Результаты этих скриптов добавлять в существующие `artifact-register.csv` и `search-log.csv` через `scripts/register_search.py` или вручную. Автоматический перенос сохраняет наводки и исходные данные; личности, утверждения, связи и независимость устанавливать по шагам 7–10. Не создавать отдельное дело для каждого источника.
-12. Для видео (YouTube, VK Видео и др.), если просмотр недоступен, читать описание и субтитры или автоматическую расшифровку, например `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "ru.*,en.*" --write-description <URL>`, если инструмент установлен и правила площадки это допускают. Ссылаться на таймкоды; распознавание лиц не применять.
-
-При проверке охвата или смысла индексированной выдачи, повторном использовании поиска, библиографической находке, разборе справочной статьи (энциклопедия, Википедия, некролог) или конфликте каталога читать `references/search-result-validation.md`. Этот же справочник использовать для проверки архивных ссылок, включая предполагаемые исправления шифров и перемещения дел, и для сопоставления покрытия нескольких архивных дел.
-
-### 6а. Фотографии человека
-
-Искать фотографии в том же проходе, что и документы, а не после отдельной просьбы:
-
-1. Выбор источников, опознание, датировку и хранение вести по `references/photo-search.md`. Не применять распознавание лиц; сомнительные подписи не считать доказанным опознанием.
-2. Сохранять доступные исторические снимки по задаче без отдельного вопроса о каждом файле, соблюдая ограничения источника. Учитывать их как артефакты и описывать в `photos/README.md`.
-3. Записать покрытие поиска. `not-found` означает «не найдено в проверенных источниках», а не доказательство, что фотографий никогда не существовало.
-
-При входе, CAPTCHA и ошибках доступа использовать `references/browser-and-captcha.md`: недоступный маршрут отметить и продолжить другие проверки.
-
-## Шаг 6б. Запросить сведения у учреждения
-
-Если ответ требует неопубликованной записи или помощи хранителя, можно подготовить и по поручению пользователя отправить запрос в архив, библиотеку, вуз, музей или другое подходящее учреждение.
-
-1. Выбрать хранителя и проверить официальный канал обращения; примеры адресатов, состав письма и порядок отправки — в `references/correspondence.md`. Для записи ЗАГС или государственной услуги использовать точки входа и проверку способа получения в `references/government-portals.md`.
-2. Использовать доступную почтовую интеграцию. Если её нет, предложить пользователю подключить почту через штатный интерфейс среды или передать готовое письмо для самостоятельной отправки. Подключение ящика само по себе не разрешает отправку.
-3. Данные заявителя брать из `requester` в `case-intake.yaml`. Флаг `free_institution_requests_preauthorized` ставит только сам пользователь своим ответом. При `free_institution_requests_preauthorized: true` бесплатные запросы в учреждения отправлять без отдельного согласования; платные — после подтверждения. Выполнить уже разрешённую отправку без повторного согласования в пределах поручения; учитывать ограничения адресатов, вложений и платных действий. При отсутствии разрешения подготовить конкретное письмо и запросить согласие на его отправку в общем сообщении с вопросами плана, продолжая остальные проверки.
-4. Проверить результат, сохранить письмо/номер обращения и обработать ответ как источник. При неоднозначной ошибке сначала проверить, ушло ли письмо, чтобы не отправить дубль.
-
-## Шаг 6в. Найти живых родственников
-
-Как только найдена линия, у которой могут быть живые потомки, искать их в соцсетях (ВКонтакте, Одноклассники, Facebook и др.) и на страницах, которые ведут потомки. Отдельный вопрос пользователю не нужен. Шаг пропускается, только если пользователь его отключил (`scope.modern_relatives_search: false` или отказом в чате); при точечном вопросе он начинается после ответа на него.
-
-1. Запросы строить из дела: фамилии линии с девичьими и брачными, ФИО предков, родное место и места переселения.
-2. Если площадка требует входа, открыть её страницу входа во внутреннем браузере и попросить пользователя войти (`references/browser-and-captcha.md`, раздел 5а), затем искать в этой сессии. До входа продолжать веб-поиск по сайтам.
-3. Кандидата вносить, если кроме фамилии совпадает ещё хотя бы один признак; связь вести как `hypothesis` до проверки по шагам 7–9.
-4. Без поручения пользователя не писать кандидатам и не публиковать объявления; готовить черновик первого сообщения (особые случаи — раздел 7 справочника).
-
-Маршруты, границы, запись в реестры и контакт — `references/living-relatives-search.md`.
-
-## Шаг 7. Оценить артефакты и извлечь утверждения
-
-Для каждого артефакта отдельно оценить:
-
-- происхождение и архивную ссылку;
-- оригинал, изображение оригинала, индекс, копию или пересказ;
-- современность событию;
-- информанта и его возможную осведомлённость;
-- прямое или косвенное отношение к утверждению;
-- читаемость и полноту;
-- независимость от других артефактов;
-- признаки ошибки, позднего исправления или заимствования.
-
-Не использовать числовой «процент истины». Присваивать утверждениям только объяснимые статусы:
-
-- `hypothesis` — рабочая гипотеза;
-- `single-source` — поддержана одной доказательной цепочкой;
-- `corroborated` — поддержана минимум двумя независимыми цепочками без неразрешённого существенного конфликта;
-- `strongly-corroborated` — несколько независимых цепочек, включая хотя бы одну прямую запись с установленным происхождением;
-- `contradicted` — сильное противоречащее свидетельство;
-- `unresolved` — данных недостаточно или конфликт не разрешён.
-
-## Шаг 8. Разрешить личности
-
-1. Сопоставлять не только имя, но и совокупность дат, мест, родственников, профессии, адреса, сословия/статуса, конфессии, свидетелей, воинской части и миграционного маршрута.
-2. Вести конкурирующих кандидатов раздельно до появления различающих признаков.
-3. Зафиксировать причины каждого слияния или разделения `person_id`.
-4. Проверить круг семьи: супругов, родителей, детей, братьев/сестёр, восприемников, свидетелей и соседей, если это помогает идентификации.
-5. Не трактовать проживание в одном хозяйстве как биологическое родство.
-6. Заводить `person_id`, только если человек совпадает с делом не одной фамилией; остальные строки выдачи остаются в журнале. Одна строка индекса браков не создаёт пару со связью `spouse-of`, пока хотя бы один из супругов не связан с делом.
-7. Родившимся меньше 100 лет назад без сведений о смерти ставить `living_status=probably-living`. Возраст человека брать из записи, где он указан; строка индекса без возраста не делает человека отцом или матерью.
-
-## Шаг 9. Проверить родственную цепочку
-
-1. Строить сложную связь из отдельных рёбер: например, дед/внук требует двух независимо проверенных связей родитель–ребёнок.
-2. Различать биологическую, юридическую, приёмную, опекунскую, сводную и хозяйственную связь.
-3. Для каждого ребра перечислить поддерживающие и противоречащие `artifact_id`/`claim_id`.
-4. Не выводить родство из общей фамилии, ДНК-совпадения без контекста, семейного дерева пользователя или сообщения на форуме.
-5. Чувствительные открытия — усыновление, возможное несоответствие отцовства, репрессии, этничность, религия — формулировать нейтрально, только в объёме, необходимом для ответа, и с явной ссылкой на источник.
-6. Оценивать принадлежность записи человеку и доказанность каждого родственного ребра отдельно: установленная личность не повышает статус связи. Отчество само по себе не доказывает отцовство (`references/evidence-protocol.md`, раздел «Разрешение личности»).
-7. Каждую связь `hypothesis` вести с типом из списка шага 2; в `rationale` — конкурирующие варианты (их `relationship_id`), основание (фамилия и хотя бы один признак помимо ФИО: дата, место, родственник, запись) и проверка, которая подтвердит или снимет связь. Гипотеза допустима на одно звено от субъекта дела или человека с подтверждённой связью; более дальние цепочки остаются наводками в плане. В отчёте гипотезы о семье собраны в таблице «Гипотезы». Если пользователь просит дерево с предположительными связями, записать это решение в плане и строить такие гипотезы по всем найденным линиям.
-
-## Шаг 10. Провести аудит доказательств
-
-Запустить:
+Hash a local artifact with the command below. For a multi-file artifact (a book, a run of frames, page snapshots) pass the folder: the script writes `SHA256SUMS` into it, and the register’s `sha256` takes that file’s hash.
 
 ```bash
-python scripts/audit_evidence.py --case-dir <путь>
+python3 "/path/to/installed-skill/scripts/hash_artifact.py" "/path/to/file"
+python3 "/path/to/installed-skill/scripts/hash_artifact.py" "/path/to/artifact-folder"
 ```
 
-Проверить ссылки между реестрами и отчётом, независимость источников, обоснования статусов, словари значений и повторы в журнале поиска. Скрипт проверяет реестры и рабочий `final-report.md`, если он есть; итоговый HTML сверить с реестрами средствами агента, без обязательной Markdown-копии ради аудита. Ошибки ссылочной целостности исправить; предупреждения разобрать по источникам, сохранив нерешённые вопросы. Не повышать статус ради прохождения проверки. `single-source`, `hypothesis` и `unresolved` — допустимые рабочие результаты. Файл GEDCOM аудит не проверяет: сверить экспорт с реестрами по `references/gedcom.md`.
+In an existing case without a plan, copy `assets/research-state.template.md` to `research-state.md`; do not run `init_case.py` for such a case.
 
-Перед выдачей убедиться, что существенные выводы имеют источники, противоречия видимы, покрытие описано честно, а лишние данные живых людей исключены. Неполное покрытие явно обозначить; оно не мешает сообщить уже установленное и продолжать поиск.
+## Step 3. Examine supplied materials
 
-## Шаг 11. Подготовить итоговое исследование
+1. Extract text, tables, captions, stamps, entry numbers, archival references and annotations on the reverse.
+2. Record the scan page, region and legibility. Mark unreadable text as `[illegible]` and conjectures as `[tentative: ...]` in the output language (Russian: `[неразборчиво]`, `[предположительно: ...]`).
+3. Preserve `names_as_written`, `place_as_written` and the original date. Never silently correct names, dates or geography.
+4. Assign each item an `artifact_id` and record provenance, acquisition date, local path or URL, original/copy type, legibility and `independence_group`.
+5. Give material claims separate `claim_id` values so sources and contradictions can be checked.
+6. Analyze every user message with family details in full: list all names, dates, places, links and the chain of transmission (“mother, as told by grandmother”) and record them as family testimony with its informant. Record a clarification that contradicts an earlier message as a new claim and keep the old one. Mark a placeholder replaced by an identified person `candidate_status=superseded` with a reference to the replacement, and move its links and claims to the identified person.
+7. Record claims about people, events and links in `claims-register.csv`. Track search coverage, source availability and request status in `search-log.csv` and `research-state.md`.
 
-Использовать `assets/final-report.template.md` как ориентир под задачу. Краткий ответ должен содержать вывод, источники, неопределённость и следующий полезный шаг; для подробного исследования добавить хронологию, проверку родственных связей, противоречия и покрытие поиска. Неприменимые разделы пропускать, неизвестные сведения не выдумывать. Возможных живых родственников из шага 6в показывать отдельным разделом, гипотезы о семье — в таблице «Гипотезы» раздела 7 шаблона.
+Use `references/evidence-protocol.md` for assessment. If a tree and research notes disagree on a material link, compare under section 7 of `references/source-strategy.md`, preserving originals and the history of conclusions.
 
-Фактические выводы сопровождать ссылками на артефакты `[A-0001; A-0007]`. Обновлять отчёт по мере находок, не ждать исчерпания всех направлений ради промежуточного результата. Раздел «Краткий вывод» описывает текущее состояние, без дневника работы. Связь, получившая итоговый статус, попадает в отчёт в том же обновлении; о пропущенных предупреждает аудит.
+## Step 4. Model historical geography and names
 
-В содержательном отчёте о проходе показывать новые проверки и результаты. Если доступны только заголовок или описание, сразу указать это и назвать установленный шифр, если он есть. Отдельно указать прочитанные записи или страницы, что в них сверено, и какие вопросы остаются открытыми. При продолжении брать исходный охват из журнала поиска и объяснять основания существенных повторов по `references/research-coordination.md`.
+1. Determine jurisdiction **at the event date** as well as today's country.
+2. Identify the jurisdiction levels needed for the search and their successor archives. Track plausible alternatives until catalogues and records resolve them.
+3. List historical and current place-names, languages and scripts.
+4. Record the source calendar and label conversions explicitly.
+5. Build name variants from the original spelling, pre-reform orthography, local language, Cyrillic/Latin script, patronymic, surname endings, Russification and familiar forms.
+6. Translations and similar sounds need other identifiers before names can be equated.
+7. Select variants relevant to language, place and period. Expand when coverage or findings justify it. Consider е/ё, -ев/-ов/-ёв, full, contracted and missing patronymics (Данилович/Даниилович), gendered endings (-ова/-ов, -ская/-ский, -ина/-ин), and **maiden and all married surnames**. Include Polish, Yiddish, German, Romanian and Latin spellings and ecclesiastical or familiar forms such as Евдокия/Авдотья, Иоанн/Иван and Мордух/Мордко/Марк. Include Ukrainian and Russian surname forms (Мельник/Мельников) and spellings with и/ы. Forms of one name are variants of one candidate, and searching them is one series. Recording a name as written in the source does not replace searching its other forms.
+8. In exact-field searches test justified combinations of given name, patronymic and surname. Keep patronymic variants and historically confused names as separate search hypotheses (section 4 of `references/ex-ussr-locale-guide.md`).
 
-При содержательном промежуточном отчёте или передаче дела можно добавить компактный упорядоченный список следующих проверок, если он помогает выбрать маршрут или продолжить работу. Число пунктов и подробность выбирать по задаче; после каждой операции такой список не требуется. Доступные проверки агент продолжает самостоятельно, сохраняя текущий план дела.
+Consult `references/ex-ussr-locale-guide.md` for boundary, language or script shifts and ambiguous or distorted places (§1: test against multiple entries in the same archival unit, not phonetics alone). For migration, distinguish dated places and record roles under §8. Open the relevant regional or thematic guide from the Reference map below.
 
-Для существенных пунктов пояснять, какой вопрос или родственное звено они помогут проверить, где источник, какова его фактическая доступность, кто выполняет проверку и от чего она зависит. Упорядочивать по ожидаемой пользе для исследовательского вопроса с учётом усилий и зависимостей. Стоимость и сроки указывать, если известны; непроверенный доступ и неизвестные затраты отмечать прямо, неприменимые поля пропускать. У родственников можно уточнять наличие документов и записывать семейные воспоминания, различая их происхождение и доказательную силу по `references/evidence-protocol.md`.
+## Step 5. Plan the search
 
-Задания и передачу результатов при уже согласованной параллельной работе оформлять по `references/research-coordination.md`.
+1. Work backward from the most recent reliably established event, one link at a time. Test origin against records. Burial place alone cannot establish it. For 20th-century urban lives, a known employer or residence can point to the next source.
+2. For each gap select a record type, e.g. civil or parish register, confession list, revision list, household or house register, census, military, evacuation, repression or migration record, address directory, obituary or cemetery record.
+3. Select sources by question, coverage and access. Follow index or family-page leads to the cited original and assess the evidence there.
+4. Record material hypotheses and the checks that could distinguish them as they arise.
+5. Construct queries using name variants, places, year ranges, relatives, occupation, military unit and archival reference.
+6. Plan by question, place and period using section 12 of `references/source-strategy.md` and relevant catalogue entries. For complex life courses, optionally organize record gaps in the existing plan under §2. Log searches actually performed and their limits. Keep outstanding useful checks in the plan.
+7. For biographical and family research, check family publications and photos where useful. Scope narrow questions accordingly.
+8. For a female line obscured by surname changes, follow the gravestone → candidate relative → military record route (section 4 of `references/field-lessons.md`). For Soviet civilian lives, check employment, awards and evacuation records at the event location (section 9). Regional examples can apply elsewhere in the former USSR. If a child's surname or patronymic conflicts with the father named in family accounts, keep alternatives separate and test under section 10.
 
-## Шаг 12. Подготовить HTML-отчёт; PDF — только по запросу
+Use `references/source-strategy.md` (§2 for unknown-parent and candidate-family bridging: reuse supplied records/local indexes, treat search hits and named participants as leads until verified against source and identity, and pursue a distinguishing record) and targeted heading/row searches in `references/seed-sources.md` (include relevant trailing sections, read matching rows in full, verify currency/provenance). Select unindexed-scan, access and institutional guides from `# Reference map`.
 
-По умолчанию итоговый отчёт — полноценный HTML-файл, например `<дело>/report.html`: самостоятельный результат для чтения и передачи, а не только исходник для PDF. По умолчанию использовать редакционную вёрстку `assets/report.template.html` с семейным древом в шапке и ссылками от показанных связей к их основаниям; адаптировать схему и разделы к известным данным по комментариям шаблона. Для дерева только связанной семьи применять `references/evidence-protocol.md`, раздел «Связанное дерево для читателя». Сохранять исходные алфавиты имён и подходящие системные шрифты. При необходимости подготовить HTML другими доступными средствами агента. Для короткого ответа достаточно текста или Markdown; явно запрошенный пользователем формат имеет приоритет.
+## Step 6. Search with available tools
 
-Создавать PDF **только по явному запросу пользователя**. Просьба подготовить отчёт для семьи сама по себе не означает PDF. Не предлагать конвертацию как обязательный следующий шаг и не запускать сборку PDF по собственной инициативе.
+Use web search, catalogues/APIs and the browser as the source permits. For regional histories, memoirs and vanished settlements, see `references/field-lessons.md` §5.
 
-- Объяснять надёжность понятными словами, сохраняя различие между подтверждением, гипотезой, нехваткой данных и противоречием во всех разделах, включая сводки. Общий исторический фон отделять от сведений о семье. Архивные шифры и ссылки оставить.
-- Фотографии, военную службу, репрессии и другие тематические блоки включать по содержанию дела. Отсутствие фото или полного ответа не мешает подготовить отчёт.
-- Оригиналы изображений сохранять; рабочие копии обрезать или уменьшать только по потребности, сохраняя читаемость.
-- Для развёрнутого семейного отчёта можно отделить рассказ от рабочего плана. Хронологию, схему родства с местом читателя, карту, снимки документов, пояснения терминов и готовые письма выбирать по задаче и имеющимся материалам. План следующих проверок оформлять по шагу 11.
-- Перед передачей семье полезно перечитать готовый текст глазами читателя без контекста дела: проверить противоречия, путаницу имён и непонятные слова, сверить выводы с реестрами. При редактуре биографии сверяйте источники и связи по пункту «Сохраняйте основания при редактуре биографии» в `references/research-coordination.md`. Это может сделать сам агент; отдельное «холодное» чтение другим исполнителем — дополнительный приём, если доступен, в пределах существующих правил приватности и координации, а не условие готовности отчёта.
+1. Use normal sequential searches, navigation, catalogue filters and document viewing. Avoid bulk requests.
+2. Immediately log the exact query, locale/language, filters, URL, access date and outcome in `search-log.csv`.
+3. Capture stable identifiers, archival references, page/frame numbers and direct links where available.
+4. Inspect the actual page of a scanned PDF or image. Check viewer readiness under section 2 of `references/browser-and-captcha.md`. Use `references/metric-books-scans.md` for parish-register searches and detailed readings. For other manuscript tables and contested readings use the visual verification guidance in section 1 of `references/field-lessons.md`. For long runs, batch scans and checkpoint progress under `references/research-coordination.md`. The machine-recognition procedure in `references/metric-books-scans.md` can select frames from a long run without searchable text. Verify hits against images.
+5. Follow the underlying page when available instead of citing the search snippet as the final source.
+6. Without a browser use other search and reading tools and supplied materials. State actual limits and checks performed.
+7. After a find return to outstanding material questions and choose the next useful source. Share interim findings with coverage and pending checks clearly stated.
+8. **Use a memorial or family site's internal search when available.** Empty external search results do not establish absence from its database. See section 12 of `references/source-strategy.md` for search-URL formats.
+9. Use `references/familysearch-indexes.md` for targeted searches by place/DGS and local analysis of permitted fragments. Follow the scan-reading route in `references/field-lessons.md` when no index exists.
+10. For WWI documents on GWAR see `references/ww1-search.md` for person and bounded locality searches within source rules. Cards can differentiate candidates. They are neither a census nor proof of kinship.
+11. Add script results to the existing `artifact-register.csv` and `search-log.csv` with `scripts/register_search.py` or by hand. Imports preserve leads and raw data. Establish identities, claims, links and independence under steps 7–10, all within the same case.
+12. For video (YouTube, VK Video and others), if viewing is unavailable, read the description and subtitles or the automatic transcript, e.g. `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "ru.*,en.*" --write-description <URL>`, if the tool is installed and the platform rules allow it. Cite timestamps; never use facial recognition.
 
-Проверить читаемость HTML, ссылки и изображения; передать пользователю ссылку на готовый файл. Для HTML-отчёта не нужны PDF, Chromium или постраничный просмотр. Если HTML создать сейчас невозможно, сохранить полезный результат в доступном формате и явно указать ограничение, продолжая исследование.
+For user-supplied CSV/XLSX or flat-record JSON indexes, choose the local helper in `references/table-indexes.md` or other available tools to suit the question and format (matches and preliminary row groups never establish identity or kinship). Consult `references/search-result-validation.md` to assess index meaning and coverage, reuse searches, follow bibliographic discoveries, evaluate encyclopedias, Wikipedia or obituaries, resolve catalogue conflicts, check archival citations including proposed corrections or file transfers, and compare coverage across files.
 
-Если пользователь явно запросил PDF, использовать готовый HTML как исходник, например:
+### 6a. Photographs
+
+Look for relevant photos during the document search without waiting for a separate request.
+
+1. Use `references/photo-search.md` for sources, identification, dating and storage. Never use facial recognition. Keep uncertain captions qualified.
+2. Save accessible, in-scope historical images within source restrictions without asking about each file. Register them as artifacts and describe them in `photos/README.md`.
+3. Record coverage. `not-found` means the checked sources yielded no photo.
+
+For login, CAPTCHA and access errors use `references/browser-and-captcha.md`. Record the unavailable route and continue elsewhere.
+
+### 6b. Request information from an institution
+
+When an unpublished record or custodian's help is needed, open `references/correspondence.md` (and `references/government-portals.md` for civil-registry/state portals) to verify the official channel, draft or send within explicit authorization, avoid duplicate retries after ambiguous errors and log replies as artifacts. **A connected mailbox alone never authorizes sending**; execute an already authorized send within its limits without re-asking, or draft, ask consent once and continue other checks. Take requester details from `requester` in `case-intake.yaml`. Only the user sets `free_institution_requests_preauthorized` by their own answer. With `free_institution_requests_preauthorized: true`, send free institutional requests without separate approval; paid ones only after confirmation. Without permission, ask consent for a prepared letter in the shared message with the plan’s questions.
+
+### 6c. Find living relatives
+
+As soon as a line that may have living descendants is found, search for them on social networks (VKontakte, Odnoklassniki, Facebook and others) and on pages kept by descendants. No separate question to the user is needed. Skip this step only if the user turned it off (`scope.modern_relatives_search: false` or a refusal in chat); after a focused question, start once it is answered.
+
+1. Build queries from the case: the line’s surnames with maiden and married names, ancestors’ full names, the home place and places of resettlement.
+2. If a platform requires sign-in, open its sign-in page in the in-app browser and ask the user to sign in (`references/browser-and-captcha.md` §5a), then search in that session. Until then continue web searches across sites.
+3. Record a candidate only if at least one detail besides the surname matches; keep the link as `hypothesis` until checked under steps 7–9.
+4. Without the user’s instruction, do not message candidates or post announcements; prepare a draft first message (special cases: `references/living-relatives-search.md`, section 7).
+
+Routes, boundaries, register entries and contact: `references/living-relatives-search.md`.
+
+## Step 7. Evaluate artifacts and extract claims
+
+Assess each artifact separately for provenance and archival citation, original/image/index/copy/retelling, proximity in time to the event, informant and likely knowledge, directness for the claim, legibility and completeness, independence, and signs of error, later correction or borrowing.
+
+Use explainable statuses without numeric “truth percentages”:
+
+- `hypothesis` — working hypothesis.
+- `single-source` — one supporting evidence chain.
+- `corroborated` — at least two independent supporting chains with no unresolved material conflict.
+- `strongly-corroborated` — several independent chains including at least one direct record of established provenance.
+- `contradicted` — strong contrary evidence.
+- `unresolved` — insufficient evidence or unresolved conflict.
+
+## Step 8. Resolve identities
+
+1. Compare names alongside dates, places, relatives, occupations, addresses, estate/status, denomination, witnesses, military unit and migration route.
+2. Keep competing candidates separate until distinguishing evidence emerges.
+3. Record the grounds for each `person_id` merge or split.
+4. Where useful examine spouses, parents, children, siblings, godparents, witnesses and neighbors.
+5. Sharing a household does not establish biological kinship.
+6. Create a `person_id` only if the person matches the case by more than a surname; other result rows stay in the log. One marriage-index row does not create a `spouse-of` pair until at least one spouse is linked to the case.
+7. Set `living_status=probably-living` for people born less than 100 years ago without a known death. Take a person’s age from a record that states it; an index row without an age does not make someone a father or mother.
+
+## Step 9. Test the kinship chain
+
+1. Break complex relationships into edges. A grandparent–grandchild link needs two separately verified parent–child links.
+2. Distinguish biological, legal, adoptive/foster, guardianship, step and household relationships.
+3. List supporting and contrary `artifact_id`/`claim_id` values for each edge.
+4. A shared surname, DNA match without context, user tree or forum post cannot establish kinship by itself.
+5. Describe sensitive findings such as adoption, possible paternity discrepancies, repression, ethnicity or religion neutrally, only as needed and with an explicit source.
+6. Assess record identity and each relationship separately. An identified person does not strengthen an unproven edge. A patronymic alone cannot establish paternity (identity resolution in `references/evidence-protocol.md`).
+7. Give each `hypothesis` link a type from the step 2 list. In `rationale` record competing options (their `relationship_id`), the grounds (surname plus at least one detail beyond the name: date, place, relative, record) and the check that would confirm or remove the link. A hypothesis is allowed one link away from the case subject or a person with a confirmed link; longer chains stay as leads in the plan. In the report, family hypotheses go in the “Hypotheses” table. If the user asks for a tree with tentative links, record that decision in the plan and build such hypotheses for every line found.
+
+## Step 10. Audit evidence
 
 ```bash
-python scripts/build_pdf.py --html <дело>/report.html --out <дело>/report.pdf
+python3 "/path/to/installed-skill/scripts/audit_evidence.py" --case-dir "/path/to/case"
 ```
 
-Для запрошенного PDF проверить читаемость и вёрстку страниц. Если этот способ сборки недоступен, использовать другой доступный инструмент или передать HTML и сообщить, что PDF пока не подготовлен, продолжая исследование.
+Check links between registers and report, independence, grounds for statuses, field vocabularies and repeats in the search log. The script checks registers, ID references in existing `final-report.md` and `report.html` (or reports named with `--report`), and explicit Markdown status fields. It warns about possible discrepancies for common status/confidence wording near IDs in prose and HTML tables. Read warnings in context, since historical or quoted statuses may differ from current ones. Spot checks do not certify the whole report or impose a format. Manually reconcile dates, conclusions, differently formatted statuses and obsolete “still unchecked” notes. No Markdown copy is needed for audit. Fix broken references. Investigate warnings against the sources and preserve open questions. Never promote a status to pass. `single-source`, `hypothesis` and `unresolved` are valid results. Check GEDCOM separately against registers under `references/gedcom.md`.
 
-Для HTML-карты семьи использовать шаблон атласа из Genes, включённый в `assets/family-tree/`. Запустить `python scripts/build_tree.py --case-dir <дело>`: получится автономный `tree.html` со встроенными шрифтами, стилями и скриптом. Открыть файл в браузере; сервер не нужен. Карта поддерживает поиск по именам и вариантам, карточки со сведениями и источниками, масштабирование, просмотр предков и потомков, путь родства и выгрузку SVG/JSON. Координаты и группы рассчитываются из реестров; после их изменения пересобрать карту. Для другого пути есть `--out <файл.html>`.
+For a needed local-file integrity check, add `--verify-local-files`. Choose scope under `references/research-coordination.md`, “Justify repeat passes”; an unchanged case need not receive a full checksum pass at every update.
 
-Людей объединять только в `person-register.csv`. Гипотезы рисуются пунктиром, записи без связей стоят отдельно, связи `contradicted` видны только в карточках. Возможные совпадения личности, крёстные и родство неизвестной степени в путь родства не входят. Для передачи семье использовать `--shared`: получится `tree-shared.html`, где живые и потенциально живые люди показаны инициалами, без дат и вариантов имён. В этой версии скрыты все свободные тексты биографий, заметки к связям, названия и расположение источников: даже описание умершего может называть живого родственника. Идентификаторы и структура связей остаются в HTML и выгрузках; проверить их перед передачей.
+Before delivery, verify that material conclusions cite sources, contradictions are visible, coverage is accurate and unnecessary living-person data are excluded. State incomplete coverage while reporting established findings and continuing research.
 
-# Обработка ошибок
+## Step 11. Write up findings
 
-- Если документ не читается, сохранить его как артефакт, описать дефект и при необходимости запросить лучшую копию; до ответа работать с другими материалами и источниками.
-- Если источник исчез, проверить официальный каталог, веб-архив только в допустимых пределах и зеркала; зеркала не считать независимыми.
-- Если архивная юрисдикция неясна, проверить правдоподобные места, приходы и архивы параллельно; до разрешения не объединять кандидатов.
-- Если результаты дают несколько однофамильцев, расширить семейный кластер и не выбирать кандидата по интуиции.
-- Если источники противоречат друг другу, сохранить обе версии, оценить информанта и искать третий независимый источник.
-- Если документ и семейная память расходятся (например, место рождения в паспорте и в рассказе), сохранить обе версии как отдельные утверждения со своими источниками. Не подгонять документ под рассказ и не наоборот. Различать «родился» и «вырос».
-- Если в одной базе найдено много документов, вернуться к оставшимся существенным вопросам и выбрать следующую полезную проверку.
-- Если маршруты по текущей ветви исчерпаны, один раз записать установленное, неустановленное и покрытие; маршруты, ожидающие действия пользователя, назвать отдельно и не считать исчерпанными. Сохранить рабочий план, вопросы родственникам и проекты архивных запросов (`references/field-lessons.md`, раздел 8). Затем перейти к следующей ветви или поколению (раздел «Автономное исследование», п. 5).
+Adapt `assets/final-report.template.md` to the question (omit inapplicable sections; leave unknowns unknown). A short answer gives the conclusion, sources, uncertainty and next useful step; for detailed research add chronology, kinship tests, contradictions and search coverage. Cite factual conclusions as `[A-0001; A-0007]`, distinguish pages/entries actually read from catalogue titles/descriptions (giving the established archival reference if known), use `search-log.csv` as the resumption baseline and explain material repeats (`references/research-coordination.md`), and attribute family recollections under `references/evidence-protocol.md`. Show possible living relatives from step 6c in a separate section and family hypotheses in the “Hypotheses” table in section 7 of the template.
+
+Update the report as findings arrive. The summary describes the current state, not a work diary. A link that receives a final status enters the report in the same update; the audit warns about missing ones. For substantive progress describe new checks and outcomes, retaining source links and known archival locators.
+
+For a substantive update or handoff, include a compact ordered list of next checks when it helps the reader choose a route or resume (adapt length and detail to the task; omit inapplicable fields; continue available checks independently and maintain the case plan), ordered by value, effort and dependencies and stating question/edge, source, verified vs unverified access, actor, dependencies, and known vs unknown costs and timing. Ask relatives about family documents and record recollections with their own provenance and evidentiary weight under `references/evidence-protocol.md`. For agreed parallel work, follow the assignments and handoff guidance in `references/research-coordination.md`.
+
+## Step 12. Deliver HTML by default and PDF on explicit request
+
+Deliver a standalone `<case>/report.html` by default (`assets/report.template.html`); concise text or Markdown suffices for a short answer or status update, and an explicitly requested format takes precedence. Explain reliability in plain language throughout, including summaries; distinguish corroboration, hypotheses, missing evidence and contradictions; and separate historical context from family-specific evidence. Before sharing with family, read the finished text from the perspective of someone unfamiliar with the case (check contradictions, confusing names, unexplained terms and register consistency; preserve sources and relationship evidence under `references/research-coordination.md` when editing biographies — the same agent can do this, or an optional independent reader within existing privacy and coordination rules). Generate PDF (`scripts/build_pdf.py`) **only when explicitly requested** — sharing with family does not imply PDF.
+
+Missing photos or incomplete answers need not delay useful reporting. Apply the Language rules and normal sharing/privacy checks in every format.
+
+**When rendering HTML, SVG charts or PDF:** Before creating or updating `report.html`, running `scripts/kinship_charts.py` or exporting `report.pdf`, open `references/reporting.md` for HTML layout, connected-tree, localization, SVG chart privacy (`living` and `unknown` date hiding, neutral parent branches, no Ahnentafel numbers) and PDF rules. Skip `references/reporting.md` for plain-text or Markdown replies.
+
+For an HTML family map use the Genes atlas template bundled in `assets/family-tree/`. Run `python3 "/path/to/installed-skill/scripts/build_tree.py" --case-dir "/path/to/case"` to get a standalone `tree.html` with embedded fonts, styles and script. Open it in a browser; no server is needed. The map supports search by names and variants, cards with details and sources, zoom, ancestor and descendant views, the kinship path and SVG/JSON export. Positions and groups are computed from the registers; rebuild the map after they change. Use `--out <file.html>` for another path.
+
+Merge people only in `person-register.csv`. Hypotheses are drawn dashed, records without links stand apart, and `contradicted` links appear only in cards. Possible identity matches, godparents and kinship of unknown degree stay out of the kinship path. For sharing with family use `--shared` to get `tree-shared.html`, where living and possibly living people appear as initials without dates or name variants. This version hides all free-text biographies, link notes, source titles and locations: even a description of a deceased person can name a living relative. Identifiers and link structure remain in the HTML and exports; check them before sharing.
+
+# Handling difficulties
+
+- For an unreadable document, retain it as an artifact, describe the defect, request a better copy if needed and continue elsewhere.
+- For a vanished source, check its official catalogue, permitted web archives and mirrors. Copies remain dependent.
+- For uncertain jurisdiction, check plausible places, parishes and archives in parallel while keeping candidates distinct.
+- For namesakes, expand the family cluster and seek distinguishing evidence.
+- For conflicting sources, retain both versions, assess informants and seek a third independent source.
+- When a document and family account disagree, e.g. on birthplace, record separate claims and their sources. Preserve both readings and distinguish being born somewhere from growing up there.
+- After many finds in one database, return to outstanding material questions and choose the next useful check.
+- When routes on the current branch are exhausted, record once what is established, unknown and covered. List routes awaiting user action separately as pending, not exhausted. Save the plan, questions for relatives and draft archive letters (section 8 of `references/field-lessons.md`). Then move to the next branch or generation (Autonomous research, point 5).
+
+# Reference map
+
+Open **only** guides required by the current task, source type and requested output format — skip scan-viewer, external-catalogue, regional, interview or HTML/PDF guides when the task does not involve those sources or formats. Search `seed-sources.md` by targeted headings/rows rather than reading it whole.
+
+- **Core protocol, privacy & coordination:** `evidence-protocol.md` (artifact grading, statuses, identity, edges, DNA, conflicts, negative findings, connected tree); `privacy-and-safety.md` (living/`unknown` protection, user files, sharing redaction); `research-coordination.md` (resuming/saving, multi-researcher writes, scan batching); `ex-ussr-locale-guide.md` (jurisdictions, name variants, calendars, record types).
+- **Sources, scans & search helpers:** `source-strategy.md` (hierarchy, parent/bridge routes, catalogs, task checklists); `seed-sources.md` (source catalogue — targeted heading/row search); `field-lessons.md` (unindexed scans, revisions, repression, deportation, occupied territories, military, vanished hamlets, civilian records, exhausted public routes); `metric-books-scans.md` (parish books, gaps, `htr_search.py`, `scan_montage.py`); `search-result-validation.md` (coverage, secondary sources, citation checks); `browser-and-captcha.md` (viewers, login, 1 CAPTCHA attempt, rate limits, tabs); `table-indexes.md` (`table_index.py`); `familysearch-indexes.md` (`familysearch.py`, DGS/place); `familysearch-mcp.md` (FamilySearch MCP); `uaroots.md` (UaRoots catalog/mentions); `ww1-search.md` (`gwar.py`); `photo-search.md` (historical photos).
+- **Regional & topic routes:** `habsburg-galicia-bukovina.md`; `bessarabia-moldova.md` (Bessarabia, Moldavian ASSR); `lithuania-belarus.md` (RC parishes of Vilna/Grodno/Minsk/Mogilev); `black-sea-germans.md` (Lutheran/Reformed German colonies); `armenia-south-caucasus.md`; `orenburg-chelyabinsk-verkhneuralsk.md` (Orenburg Cossack Host, Chelyabinsk, Verkhneuralsk); `regional-routes-mari-pavlodar-uzbekistan.md` (Mari El, Pavlodar personnel, Uzbekistan evacuees); `russia-records-access.md` (RF civil-registry, certificates with additional particulars, rehabilitation/repression, disenfranchisement, kulak/cemetery); `chechnya-deportation.md` (1944 deportation, special settlements in Kazakhstan/Kyrgyzstan); `germany-forced-labour.md` (1941–1945 Ostarbeiter, Soviet citizens registered/died in Germany, Arolsen); `orphans-guardianship-adoption.md` (institutions, guardianship, homelessness, former names, labor-reserve/FZO, adoption).
+- **St Petersburg, Petrograd and Leningrad:** `saint-petersburg-leningrad.md` (twentieth-century residence, employment, burial, repression and maritime leads).
+- **Mennonite and Russian German routes:** `mennonites-russian-germans.md` (colony records, EWZ, displacement, admission to Germany and diaspora sources).
+- **Interviews, requests & delivery:** `relatives-interview.md` (family interviews); `living-relatives-search.md` (living relatives on social networks, step 6c); `correspondence.md` (archive/institution requests); `government-portals.md` (state civil/archive portals); `reporting.md` (`report.html`, `kinship_charts.py`, `report.pdf`); `gedcom.md` (`.ged` export, `check_gedcom.py`).

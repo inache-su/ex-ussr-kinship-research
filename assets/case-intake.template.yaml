@@ -17,7 +17,7 @@ scope:
   third_party_upload_allowed: false
   contact_with_people_or_archives_allowed: false
   free_institution_requests_preauthorized: false  # true — бесплатные запросы в архивы и ЗАГС отправлять без отдельного согласования
-  modern_relatives_search: true  # шаг 6в: поиск живых родственников в соцсетях; false — пропускать
+  modern_relatives_search: true  # шаг 6c: поиск живых родственников в соцсетях; false — пропускать
 
 user_authorization:
   relation_to_subjects: ""

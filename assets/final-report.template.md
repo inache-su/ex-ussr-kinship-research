@@ -1,114 +1,114 @@
-# Итоговое исследование родственных связей
+# Kinship research report
 
-Это основа отчёта, а не анкета. Сокращайте неприменимые разделы; неизвестное и ещё не проверенное отмечайте прямо, продолжая исследование.
+Write the report and its headings in the reader's language. Omit inapplicable sections. Mark unknown or unchecked information explicitly and continue the research.
 
-## 1. Исследовательский вопрос
+## 1. Research question
 
-**Вопрос:**
+**Question:**
 
-**Период и география:**
+**Period and geography:**
 
-**Ограничения:**
+**Constraints:**
 
-## 2. Краткий вывод
+## 2. Summary
 
-Коротко ответьте на исследовательский вопрос. Для каждой связи используйте статусы `hypothesis`, `single-source`, `corroborated`, `strongly-corroborated`, `contradicted` или `unresolved` и ссылки на артефакты `[A-....]`.
+Answer the research question briefly. Give each relationship a status (`hypothesis`, `single-source`, `corroborated`, `strongly-corroborated`, `contradicted`, or `unresolved`) and cite its artifacts as `[A-....]`.
 
-## 3. Исходные данные
+## 3. Starting materials
 
-| Входной материал | Происхождение | Ограничения |
+| Material | Provenance | Limitations |
 |---|---|---|
 |  |  |  |
 
-## 4. Методика
+## 4. Methods
 
-Опишите:
+Describe:
 
-- исторические юрисдикции;
-- языки и письменности;
-- варианты имён и топонимов;
-- типы просмотренных записей;
-- правила кроссподтверждения;
-- ограничения браузера, доступа и сохранности.
+- historical jurisdictions;
+- languages and scripts;
+- name and place-name variants;
+- record types examined;
+- criteria for independent corroboration;
+- browser, access and record-survival limitations.
 
-## 5. Идентифицированные лица
+## 5. People identified
 
-| Person ID | Имя/варианты | Даты | Места | Статус идентификации | Основание |
+| Person ID | Name and variants | Dates | Places | Identification status | Basis |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-## 6. Хронология
+## 6. Timeline
 
-| Дата как в источнике | Нормализованная дата | Событие | Место и юрисдикция | Person ID | Артефакты |
+| Date as recorded | Normalized date | Event | Place and jurisdiction | Person ID | Artifacts |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-## 7. Проверка родственных связей
+## 7. Relationship evidence
 
-### R-....: P-.... — [тип связи] — P-....
+### R-....: P-.... — [relationship type] — P-....
 
-**Статус:**
+**Status:**
 
-**Поддерживающие цепочки:**
+**Supporting chains:**
 
-Перечислите найденные цепочки со ссылками на артефакты и их independence group. Отсутствие второй цепочки ограничивает статус вывода, а не продолжение исследования.
+List the evidence chains found, their artifacts and independence groups. A missing second chain limits confidence. Continue investigating.
 
-**Противоречия:**
+**Contradictions:**
 
-**Почему это те же лица:**
+**Why these records refer to the same people:**
 
-**Альтернативные гипотезы:**
+**Alternative hypotheses:**
 
-**Вывод:**
+**Conclusion:**
 
-### Гипотезы
+### Hypotheses
 
-Связи со статусом `hypothesis`, касающиеся субъекта дела или людей с подтверждённой связью.
+Links with status `hypothesis` that involve the case subject or people with a confirmed link.
 
-| Relationship ID | Связь | Конкурирующие варианты | Основание | Решающая проверка |
+| Relationship ID | Link | Competing options | Grounds | Deciding check |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## 8. Матрица утверждений
+## 8. Claims matrix
 
-| Claim ID | Утверждение | Статус | Поддержка | Противоречия | Обоснование |
+| Claim ID | Claim | Status | Support | Contradictions | Reasoning |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-## 9. Существенные противоречия
+## 9. Material contradictions
 
-Для каждого конфликта укажите источники, возможные объяснения и запись, которая могла бы различить версии.
+For each conflict, cite the sources, explain plausible interpretations and identify a record that could distinguish them.
 
-## 10. Неудачные и неполные поиски
+## 10. Unsuccessful and incomplete searches
 
-| Объём поиска | Результат | Ограничение | Почему это не доказательство отсутствия | Следующий путь |
+| Search coverage | Result | Limitation | Why absence is unproven | Next route |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-Отдельно перечислите CAPTCHA, авторизацию, недоступные каталоги и несохранённые фонды.
+List CAPTCHA, login requirements, unavailable catalogs and lost fonds separately.
 
-## 11. Нерешённые вопросы и следующие шаги
+## 11. Open questions and next steps
 
-Запишите ближайшие полезные проверки и оставшиеся блокировки. Доступные действия выполняет агент; пользователю оставляют только шаги, действительно требующие его участия.
+Record the next useful checks and remaining blockers. The agent performs available checks. Assign the user only actions that require their involvement.
 
-Если полезен выбор маршрута или передача дела, расположите проверки по ожидаемой пользе с учётом усилий и зависимостей. В компактном списке или таблице поясните вопрос, источник и доступ, исполнителя и существенные зависимости. Стоимость и сроки укажите, если известны; непроверенный доступ и неизвестные затраты отметьте прямо. Число пунктов и поля адаптируйте к задаче.
+When choosing a route or handing off a case, prioritize checks by expected value, effort and dependencies. In a short list or table, explain the question, source, access, who can act and relevant dependencies. Give known costs and timing. Mark unverified access and unknown costs explicitly. Adapt the number of items and fields to the task.
 
-## 12. Возможные живые родственники
+## 12. Possible living relatives
 
-Заполняйте, если выполнялся шаг 6в. В версии для обмена замените людей на `P-....` или инициалы и уберите ссылки на профили.
+Fill in if step 6c was carried out. In the sharing copy replace people with `P-....` or initials and remove profile links.
 
-| Person ID | Имя как в профиле | Предполагаемое место в дереве | Совпавшие признаки | Артефакты | Статус связи | Следующий шаг |
+| Person ID | Name as in profile | Presumed place in the tree | Matching details | Artifacts | Link status | Next step |
 |---|---|---|---|---|---|---|
 |  |  |  |  |  |  |  |
 
-Перечислите проверенные площадки и запросы. «Не найдено» означает только, что в проверенных источниках профиль не нашёлся.
+List the platforms and queries checked. “Not found” means only that no profile turned up in the sources checked.
 
-## 13. Реестр ключевых артефактов
+## 13. Key artifacts
 
-| Artifact ID | Источник | Тип | Архивная ссылка/URL | Independence group | Оценка |
+| Artifact ID | Source | Type | Archive reference/URL | Independence group | Assessment |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-## 14. Ограничения и приватность
+## 14. Limitations and privacy
 
-Укажите, какие данные живых лиц скрыты, какие источники не были доступны и какие выводы могут измениться при появлении новых записей.
+State which details about living people were withheld, which sources were inaccessible and which conclusions new records might change.

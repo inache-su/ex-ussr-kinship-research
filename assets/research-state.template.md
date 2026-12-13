@@ -1,48 +1,48 @@
-# План исследования
+# Research plan
 
-Рабочий файл агента: очередь проверок, блокировки и решения пользователя. Находки хранятся в реестрах, вывод — в `final-report.md`; сюда их не переписывать. Обновлять после значимой находки и перед любым завершением работы.
+The agent's working file: the check queue, blockers and user decisions. Findings live in the registers and conclusions in `final-report.md`; do not copy them here. Update after a significant find and before any stop.
 
-## Текущая ветвь
+## Current branch
 
-- Ветвь и цель:
-- Кого из людей дела свяжет или различит (`person_id`):
-- Поисков по цели без новых артефактов: 0. Около 30 — запрос в учреждение и переход к другой ветви; если запись не в учреждении, другой источник или ветвь (SKILL.md, «Автономное исследование», п. 5).
+- Branch and goal:
+- Which case people it will connect or tell apart (`person_id`):
+- Searches on this goal without new artifacts: 0. At about 30, prepare an institutional request (step 6b) and move to another branch; if the institution does not hold the record, change source or branch (SKILL.md, Autonomous research, point 5).
 
-## Очередь
+## Queue
 
-| # | Ветвь или цель (`person_id`) | Что проверить и где | Что это свяжет или различит | Зависит от |
+| # | Branch or goal (`person_id`) | What to check and where | What it will connect or tell apart | Depends on |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## Нужно от пользователя
+## Needed from the user
 
-Вопросы и решения копить здесь и задавать одним сообщением. Ответы переносить в `case-intake.yaml` и реестры.
+Collect questions and decisions here and ask them in one message. Move answers to `case-intake.yaml` and the registers.
 
-| Вопрос или решение | Зачем | Когда спрошено | Ответ |
+| Question or decision | Why | When asked | Answer |
 |---|---|---|---|
 |  |  |  |  |
 
-## Заблокировано
+## Blocked
 
-| Маршрут | Что мешает | Что нужно для продолжения |
+| Route | What blocks it | What is needed to continue |
 |---|---|---|
 |  |  |  |
 
-## Отправленные запросы
+## Sent requests
 
-| Адресат | Дата отправки | Номер или канал | Что ждём | Артефакт письма |
+| Recipient | Date sent | Reference or channel | What we expect | Letter artifact |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## Закрытые ветви
+## Closed branches
 
-| Ветвь | Почему закрыта | Что её переоткроет |
+| Branch | Why closed | What would reopen it |
 |---|---|---|
 |  |  |  |
 
-## Исключённые кандидаты
-<!-- person_id или описание, основание исключения, артефакты -->
+## Excluded candidates
+<!-- person_id or description, reason for exclusion and supporting artifacts. -->
 -
 
-## Последняя точка
-<!-- дата, что сделано последним, с чего продолжать -->
+## Last checkpoint
+<!-- Date, last completed action and where to resume. -->
