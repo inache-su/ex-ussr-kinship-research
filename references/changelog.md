@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Merge upstream 1.81.0 and port fork additions to its condensed instructions: living relatives search (step 6c), the continuous research loop, fixed field vocabularies, hypothesis rules and requester details.
 - Restyle the family atlas after the new Genes design. When the registers record the root person's parents, the atlas opens on a fan chart of up to five generations of that person's ancestors, with an oak illustration in the centre. Each ancestor link carries an evidence mark: confirmed (corroborated), one source, or working version (hypothesis). The full tree numbers generation rows with Roman numerals and shows the same evidence mark on parent and spouse links. Small connected groups are now packed into rows up to 6,000 px wide instead of one long line. The Time section shows lifespans as bars on a common year scale. New option `--title` sets the atlas heading. Relationship types `grandparent-of` and `great-grandparent-of` found in older case files are drawn as links of unknown degree instead of failing the build.
 - Merge upstream 1.75.0 and port fork additions to its English instructions and templates: living relatives search is step 6c, the research plan keeps excluded candidates and the last checkpoint, and `unavailable` is accepted as a search-log status.
 - Add `scripts/analyze_gedcom.py`, which finds leads in a provided GEDCOM tree: weddings in fasts and other periods without church weddings, early first children, repeated or duplicated sibling names, patronymic mismatches and death clusters. Unmarked dates before 1918 are read as Julian. The checks are adapted from Konstantin Popov's genealogy-analyzer (MIT License), with exact Julian date arithmetic; Christmastide, Maslenitsa, Bright Week and fast days are added to the fasts. Add warsearch.ru, an index of Pamyat Naroda records by birthplace and surname, to the source catalogue.
@@ -12,6 +13,47 @@
 - Add a per-target search budget with a switch to institutional requests, requester details asked once, fixed field values, parsing of the user's corrections with the informant chain, subtitles for videos, Telegram channels and company registries for living relatives, a Yandex Archive field lesson, and catalog entries for Moscow region and French sources, Arolsen Archives and the Khmelnytskyi oblast archive.
 - Keep researching until the user stops the work. The answer to the original question is reported as an interim result; when one branch is exhausted, the agent moves on to earlier generations, ancestors' siblings and their descendants, spouses' lines and living relatives. A report the user asks for is produced without ending the work. The agent ends a run only when the user tells it to stop, at an environment limit, or when every remaining step waits for the user or an outside reply.
 - Search for living relatives along researched lines on VK, Odnoklassniki, Facebook and memorial pages kept by descendants. When a network requires sign-in, the agent opens its login page for the user. It builds queries from case data, records a candidate only when a case detail besides the surname matches and keeps the kinship a hypothesis. It drafts first messages and sends them only on the user's instruction. The search runs by default; `scope.modern_relatives_search: false` turns it off. It does not use leaked databases, people-search brokers or face recognition, does not search for minors and does not record phones, addresses or workplaces.
+
+## 1.81.0 — 2026-12-20
+
+- Compare facing pages of a parish register in paired crops. Check the row against both originals before linking sponsors or sureties to an entry. ([#545](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/545))
+
+## 1.80.0 — 2026-12-19
+
+- Use New York City birth index cards to find census leads by address. Check the certificate for street discrepancies and distinguish birthplace from residence. ([#403](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/403))
+- Separate emigration, arrival and continuous residence on US naturalization papers. Compare each claim with the period the witnesses could attest. ([#405](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/405))
+- Compare both sides of individual census cards and keep disputed household links separate from stated relationships. ([#412](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/412))
+- Check whether registers for a place and year span several inventories. Limit negative findings to the descriptions searched. ([#542](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/542))
+- Verify the years of both entries when records appear to disagree by a year. Use dated pages within the same section when an entry lacks a year. ([#543](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/543))
+
+## 1.79.0 — 2026-12-17
+
+- Check for separated households with the same surname in revision returns. Record unread frames and follow signs of a family split across settlements. ([#539](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/539))
+- Check which roles a name index includes before drawing conclusions about missing witnesses, godparents or people in marginal notes. ([#540](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/540))
+
+## 1.78.0 — 2026-12-16
+
+- Search Vilna Commission inventories under estate and folwark headings. Match village names across Polish and Cyrillic spellings before expanding OCR. Compare households with nearby revision lists and check whether details were copied before counting independent evidence. ([#536](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/536))
+
+## 1.77.0 — 2026-12-14
+
+- Search several catalogue routes together, exclude quarantined entries and rank leads by record type or year. Preserve gaps, competing identities and differences between copies in concise reports. Offer compact GEDCOM inventory JSON. ([#532](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/532))
+- Match complete archival references in search logs with `--exact-reference`. Keep substring searches and person-specific context available. ([#529](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/529))
+- Update interview questions as evidence arrives. Prioritize questions that distinguish competing families, keep unanswered parts and preserve testimony separately. ([#530](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/530))
+- Read selected coverage checklists together with their general guidance. Consider historical Belarusian, Ukrainian and cross-border routes when choosing records. ([#531](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/531))
+- Batch GEDCOM source checks with `--review` for JSON Lines. Check counts and limitations before reusing a complete result for unchanged input and scope. ([#533](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/533))
+- Trace interwar Bessarabian leads in Romanian gazettes. Check local macOS OCR against page images and document permitted Commons previews as derivatives. ([#534](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/534))
+
+## 1.76.0 — 2026-12-13
+
+- Review selected, contextual and unassigned searches across private CSV logs. Keep UTF-8 output on Windows and distinguish leads from verified coverage. ([#523](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/523))
+- Put catalogue-wide verification notes under their own heading so they apply beyond quarantined sources. ([#519](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/519))
+- Shorten the core instructions and link specialized procedures from the reference map. Restore the plan and registers after context compaction. ([#520](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/520))
+- Recover broken Periodika links through phrase searches and publication filters, then verify the article on the scan. ([#522](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/522))
+- Trace old and new archive references separately for a file and its enclosures. Test a partial transfer in a fictional case. ([#524](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/524))
+- List source leads from selected records in a supplied GEDCOM file without opening links or writing to the tree. Keep diagnostics private and flag incomplete input. ([#525](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/525))
+- Find Belarusian and Ukrainian collections by historical jurisdiction. Check parish and inventory boundaries, use the new Janka address and distinguish a Duck Inspector title search from a lookup by archival reference. ([#526](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/526))
+- Add offline exercises and rubrics for following tree citations and choosing regional sources with incomplete coverage. ([#527](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/527))
 
 ## 1.75.0 — 2026-12-12
 
