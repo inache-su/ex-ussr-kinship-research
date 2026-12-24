@@ -1,6 +1,6 @@
 # What this fork changes
 
-This fork, [inache-su/ex-ussr-kinship-research](https://github.com/inache-su/ex-ussr-kinship-research), follows [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) and merges its releases. The last merged release is 1.81.0. The original skill's features remain. The list below covers only what the fork adds or changes. Release-level details are under "Unreleased" in the [changelog](references/changelog.md).
+This fork, [inache-su/ex-ussr-kinship-research](https://github.com/inache-su/ex-ussr-kinship-research), follows [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) and merges its releases. The last merged release is 1.82.0. The original skill's features remain. The list below covers only what the fork adds or changes. Release-level details are under "Unreleased" in the [changelog](references/changelog.md).
 
 ## 1. Living relatives search
 

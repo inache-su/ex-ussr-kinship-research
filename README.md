@@ -242,3 +242,5 @@ Run `node --test tests/test_tree_layout.cjs` for the diagram routing checks, inc
 Original skill by Denis Shiryaev ([@DenisSergeevitch](https://github.com/DenisSergeevitch)). This fork is maintained by [inache-su](https://github.com/inache-su).
 
 Special thanks to [Viktor](https://tiulp.in/) for the conversations about using Claude for family-history research that helped inspire this skill.
+
+Thanks to [Roman Sytnyk](https://github.com/RomanSytnyk) for improving GEDCOM analysis, regional archive discovery, evidence checks and automated tests.

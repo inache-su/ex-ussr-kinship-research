@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Merge upstream 1.82.0. The fork keeps its own skill description, the Yandex Archive Search field lesson link and the warsearch.ru entry.
 - Merge upstream 1.81.0 and port fork additions to its condensed instructions: living relatives search (step 6c), the continuous research loop, fixed field vocabularies, hypothesis rules and requester details.
 - Restyle the family atlas after the new Genes design. When the registers record the root person's parents, the atlas opens on a fan chart of up to five generations of that person's ancestors, with an oak illustration in the centre. Each ancestor link carries an evidence mark: confirmed (corroborated), one source, or working version (hypothesis). The full tree numbers generation rows with Roman numerals and shows the same evidence mark on parent and spouse links. Small connected groups are now packed into rows up to 6,000 px wide instead of one long line. The Time section shows lifespans as bars on a common year scale. New option `--title` sets the atlas heading. Relationship types `grandparent-of` and `great-grandparent-of` found in older case files are drawn as links of unknown degree instead of failing the build.
 - Merge upstream 1.75.0 and port fork additions to its English instructions and templates: living relatives search is step 6c, the research plan keeps excluded candidates and the last checkpoint, and `unavailable` is accepted as a search-log status.
@@ -13,6 +14,20 @@
 - Add a per-target search budget with a switch to institutional requests, requester details asked once, fixed field values, parsing of the user's corrections with the informant chain, subtitles for videos, Telegram channels and company registries for living relatives, a Yandex Archive field lesson, and catalog entries for Moscow region and French sources, Arolsen Archives and the Khmelnytskyi oblast archive.
 - Keep researching until the user stops the work. The answer to the original question is reported as an interim result; when one branch is exhausted, the agent moves on to earlier generations, ancestors' siblings and their descendants, spouses' lines and living relatives. A report the user asks for is produced without ending the work. The agent ends a run only when the user tells it to stop, at an environment limit, or when every remaining step waits for the user or an outside reply.
 - Search for living relatives along researched lines on VK, Odnoklassniki, Facebook and memorial pages kept by descendants. When a network requires sign-in, the agent opens its login page for the user. It builds queries from case data, records a candidate only when a case detail besides the surname matches and keeps the kinship a hypothesis. It drafts first messages and sends them only on the user's instruction. The search runs by default; `scope.modern_relatives_search: false` turns it off. It does not use leaked databases, people-search brokers or face recognition, does not search for minors and does not record phones, addresses or workplaces.
+
+## 1.82.0 — 2026-12-24
+
+- Find sources by topic and place with optional offline `--suggest` matching. Add 19 catalogue entries, update 15 routes and distinguish partial indexes, repeated search forms and shared records from independent evidence. ([#547](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/547))
+- Add Lithuania’s CEMETY search and explain gaps in municipal burial coverage. ([#548](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/548))
+- Compare dates written in figures and words on civil certificates. Preserve conflicts until the evidence resolves them. ([#549](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/549))
+- Use neutral filenames for an unprompted reading. Distinguish finding an entry on a page from transcribing a preselected crop. ([#550](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/550))
+- Read Latin month abbreviations such as *8bris* as October and retain the original notation. ([#551](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/551))
+- Check handwriting search against known pages, separating missed hits from unreadable inputs and matches below the display limit. ([#553](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/553))
+- Follow contributed machine readings and bound estate inventories to original records. Check suspect spellings and surname misses against page images. ([#554](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/554))
+- Keep environment guidance in skill metadata so the Codex validator accepts the frontmatter. ([#555](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/555))
+- Add AAN refugee lists, Polish newspapers, Lubgens and Zhytomyr volumes. Distinguish refugee origins from addresses in exile and compare regional memory books with underlying records. ([#557](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/557))
+- Match ё and е when searching and grouping record tables while preserving the original spelling. ([#559](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/pull/559))
+- Run Linux tests for every pull request and push to main. Include Windows for script, test and workflow changes. Run all three platforms, including macOS, on manual dispatch.
 
 ## 1.81.0 — 2026-12-20
 
